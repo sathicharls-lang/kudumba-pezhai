@@ -1,0 +1,26 @@
+{
+  "name": "குடும்பப் பேழை (Kudumba Pezhai)",
+  "short_name": "குடும்பப் பேழை",
+  "description": "குடும்ப நிகழ்வுகள், மொய் கணக்கு, கடன் & வட்டி, மாதாந்த பட்ஜெட் மற்றும் அழைப்பிதழ் பட்டியலுக்கான தனிப்பட்ட தமிழ் குடும்பச் செயலி.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6EE",
+  "theme_color": "#3E0A16",
+  "lang": "ta",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%233E0A16'/%3E%3Crect x='10' y='10' width='172' height='172' rx='34' fill='none' stroke='%23D4AF37' stroke-width='4'/%3E%3Cpath d='M96 36 C108 62 114 78 96 96 C78 78 84 62 96 36 Z' fill='%23F5DC93'/%3E%3Cpath d='M52 108 Q96 140 140 108 L130 126 Q96 150 62 126 Z' fill='%23D4AF37'/%3E%3Crect x='76' y='138' width='40' height='10' rx='5' fill='%23F5DC93'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%233E0A16'/%3E%3Crect x='24' y='24' width='464' height='464' rx='90' fill='none' stroke='%23D4AF37' stroke-width='10'/%3E%3Cpath d='M256 95 C290 165 305 210 256 260 C207 210 222 165 256 95 Z' fill='%23F5DC93'/%3E%3Cpath d='M135 288 Q256 372 377 288 L350 336 Q256 400 162 336 Z' fill='%23D4AF37'/%3E%3Crect x='202' y='368' width='108' height='26' rx='13' fill='%23F5DC93'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

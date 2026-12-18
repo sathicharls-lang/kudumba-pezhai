@@ -1,0 +1,14 @@
+{
+  "name": "kudumba-pezhai",
+  "version": "1.0.0",
+  "description": "குடும்பப் பேழை (Kudumba Pezhai) - Personal Tamil Family Manager",
+  "private": true,
+  "scripts": {
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  }
+}

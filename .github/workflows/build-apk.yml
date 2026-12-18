@@ -1,37 +1,87 @@
-name: Build Kudumba Pezhai Android APK
+name: Auto Build & Publish Signed APK (Kudumba Pezhai)
 
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build-android:
+  build-and-release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: 1. Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 2. Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - uses: actions/setup-java@v4
+
+      - name: 3. Setup Java JDK 21
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
-      - name: Prepare Web Assets
+
+      - name: 4. Prepare Web Assets
         run: |
           mkdir -p www
           cp index.html www/index.html
           if [ -f manifest.json ]; then cp manifest.json www/manifest.json; fi
           if [ -f sw.js ]; then cp sw.js www/sw.js; fi
-      - name: Build Android APK
+
+      - name: 5. Initialize Capacitor & Sync Android
         run: |
           npm install
-          npx cap add android
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
           npx cap sync android
+
+      - name: 6. Generate Keystore & Build Signed Release APK
+        run: |
           cd android
+          KEYSTORE_PATH="$(pwd)/kudumba-release.keystore"
+          KEY_PASS="KudumbaPezhai2026"
+          KEY_ALIAS="kudumbapezhai"
+
+          keytool -genkeypair -v \
+            -keystore "$KEYSTORE_PATH" \
+            -alias "$KEY_ALIAS" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass "$KEY_PASS" \
+            -keypass "$KEY_PASS" \
+            -dname "CN=Kudumba Pezhai, OU=Family, O=KudumbaPezhai, L=Jaffna, S=Northern, C=LK"
+
           chmod +x gradlew
-          ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file="$KEYSTORE_PATH" \
+            -Pandroid.injected.signing.store.password="$KEY_PASS" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
+
+          APK_SRC="app/build/outputs/apk/release/app-release.apk"
+          if [ ! -f "$APK_SRC" ]; then
+            APK_SRC="app/build/outputs/apk/release/app-release-unsigned.apk"
+          fi
+          cp "$APK_SRC" ../Kudumba-Pezhai-Signed.apk
+
+      - name: 7. Upload APK Artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: Kudumba-Pezhai-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Kudumba-Pezhai-Signed-APK
+          path: Kudumba-Pezhai-Signed.apk
+
+      - name: 8. Publish GitHub Release with Signed APK
+        uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: "குடும்பப் பேழை (Kudumba Pezhai) v1.0.${{ github.run_number }}"
+          body: "Signed Release APK — நேரடியாகப் பதிவிறக்கி நிறுவவும்."
+          files: Kudumba-Pezhai-Signed.apk

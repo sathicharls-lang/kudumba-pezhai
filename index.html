@@ -12,8 +12,8 @@
   <meta name="apple-mobile-web-app-title" content="குடும்பப் பேழை" />
 
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%233E0A16'/%3E%3Crect x='10' y='10' width='172' height='172' rx='34' fill='none' stroke='%23D4AF37' stroke-width='4'/%3E%3Cpath d='M96 36 C108 62 114 78 96 96 C78 78 84 62 96 36 Z' fill='%23F5DC93'/%3E%3Cpath d='M52 108 Q96 140 140 108 L130 126 Q96 150 62 126 Z' fill='%23D4AF37'/%3E%3Crect x='76' y='138' width='40' height='10' rx='5' fill='%23F5DC93'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%233E0A16'/%3E%3Crect x='10' y='10' width='172' height='172' rx='34' fill='none' stroke='%23D4AF37' stroke-width='4'/%3E%3Cpath d='M96 36 C108 62 114 78 96 96 C78 78 84 62 96 36 Z' fill='%23F5DC93'/%3E%3Cpath d='M52 108 Q96 140 140 108 L130 126 Q96 150 62 126 Z' fill='%23D4AF37'/%3E%3Crect x='76' y='138' width='40' height='10' rx='5' fill='%23F5DC93'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,6 +37,17 @@
     body { font-family: var(--font-bamini); background-color: #FAF6EE; color: #2B1316; -webkit-tap-highlight-color: transparent; }
     .font-serif-tamil { font-family: var(--font-bamini); }
     .kolam-bg { background-color: #FAF6EE; background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px); background-size: 22px 22px; }
+    .dark-mode body, body.dark-mode { background-color: #16090C; color: #F5EFE6; background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px); }
+    body.dark-mode .bg-\[\#FFFDF9\] { background-color: #220E13 !important; border-color: rgba(212, 175, 55, 0.25) !important; color: #F5EFE6 !important; }
+    body.dark-mode .bg-\[\#FAF6EE\] { background-color: #2B1218 !important; color: #F5EFE6 !important; }
+    body.dark-mode .text-\[\#3E0A16\] { color: #F5DC93 !important; }
+    body.dark-mode .text-\[\#5B1022\] { color: #E8C872 !important; }
+    body.dark-mode .text-\[\#7A5E57\], body.dark-mode .text-\[\#6B504A\] { color: #C7B2A8 !important; }
+    body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background-color: #19090D !important; color: #F5EFE6 !important; border-color: rgba(212, 175, 55, 0.35) !important; }
+    .glass-card { backdrop-filter: blur(10px); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .glass-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(62, 10, 22, 0.15); }
+    .fade-in-up { animation: fadeInUp 0.35s ease-out both; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .print-only { display: none; }
     @media print { .no-print { display: none !important; } .print-only { display: block !important; } body { background: #ffffff !important; } }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -747,26 +758,26 @@
       const activeCat = BUDGET_CATEGORIES.find((c) => c.id === expForm.categoryId) || BUDGET_CATEGORIES[0];
       const showMeter = expForm.categoryId === 'utilities' && (expForm.subItem.includes('மின்சாரம்') || expForm.subItem.includes('நீர்'));
 
-      const handleReading = (field, val) => {
-        setExpForm((p) => {
-          const next = { ...p, [field]: val };
-          const a = parseFloat(next.prevReading), b = parseFloat(next.currReading);
-          if (!isNaN(a) && !isNaN(b) && b >= a) next.meterReading = `${Math.round((b - a) * 10) / 10} Units`;
-          return next;
+      const categoryBreakdown = useMemo(() => {
+        const totals = {};
+        monthExpenses.forEach((e) => { totals[e.categoryId] = (totals[e.categoryId] || 0) + (Number(e.amount) || 0); });
+        return BUDGET_CATEGORIES.map((c) => {
+          const spent = totals[c.id] || 0;
+          const pct = totalExpense > 0 ? Math.round((spent / totalExpense) * 100) : 0;
+          return { ...c, spent, pct };
+        }).filter((c) => c.spent > 0);
+      }, [monthExpenses, totalExpense]);
+
+      const donutSegments = useMemo(() => {
+        const r = 56, circ = 2 * Math.PI * r;
+        let offset = 0;
+        return categoryBreakdown.map((c) => {
+          const dash = totalExpense > 0 ? (c.spent / totalExpense) * circ : 0;
+          const seg = { ...c, r, circ, dash, offset };
+          offset += dash;
+          return seg;
         });
-      };
-
-      const filteredExpenses = monthExpenses.filter((e) => categoryFilter === 'all' || e.categoryId === categoryFilter);
-
-      return (
-        <div className="space-y-5">
-          <div className="no-print space-y-5">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div><h2 className="text-2xl font-bold text-[#3E0A16]">மாதாந்த பட்ஜெட் &amp; செலவுகள்</h2><p className="text-xs text-[#7A5E57]">Sri Lanka Edition — இலங்கை ரூபாயில் எளிதான வரவு-செலவு</p></div>
-              <div className="flex items-center gap-2">
-                <div className="inline-flex items-center bg-[#FFFDF9] border border-[#D4AF37]/45 rounded-xl p-1">
-                  <button onClick={() => setSelectedMonth((m) => shiftMonthKey(m, -1))} className="p-1.5"><Icons.ChevronLeft className="w-4 h-4" /></button>
-                  <span className="px-2.5 text-xs font-bold">{formatMonthKeyTamil(selectedMonth)}</span>
+      }, [categoryBreakdown, totalExpense]);
                   <button onClick={() => setSelectedMonth((m) => shiftMonthKey(m, 1))} className="p-1.5"><Icons.ChevronRight className="w-4 h-4" /></button>
                 </div>
                 <button onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#3E0A16] text-[#F5DC93] text-xs font-bold"><Icons.Printer className="w-4 h-4" /> அச்சிடு</button>
@@ -774,32 +785,39 @@
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="bg-[#FFFDF9] p-4 rounded-2xl border border-[#D4AF37]/35"><div className="flex justify-between"><span className="text-xs font-semibold text-[#0F5149]">மொத்த வருமானம்</span><button onClick={() => setShowIncomeModal(true)} className="px-2 py-0.5 rounded-lg bg-[#0F5149]/10 text-[#0F5149] text-[11px] font-bold">+ சேர்</button></div><div className="text-2xl font-bold text-[#0F5149] mt-1">{formatRs(totalIncome)}</div></div>
-              <div className="bg-[#FFFDF9] p-4 rounded-2xl border border-[#D4AF37]/35"><div className="text-xs font-semibold text-[#9E1B32]">மொத்த செலவு</div><div className="text-2xl font-bold text-[#9E1B32] mt-1">{formatRs(totalExpense)}</div></div>
-              <div className="bg-[#FFFDF9] p-4 rounded-2xl border border-[#D4AF37]/35"><div className="text-xs font-semibold text-[#5B1022]">மீதி / சேமிப்பு</div><div className={`text-2xl font-bold mt-1 ${netSavings >= 0 ? 'text-[#0F5149]' : 'text-[#9E1B32]'}`}>{netSavings >= 0 ? '+' : ''}{formatRs(netSavings)}</div></div>
+              <div className="bg-[#FFFDF9] p-4 rounded-2xl border border-[#D4AF37]/35 glass-card"><div className="flex justify-between"><span className="text-xs font-semibold text-[#0F5149]">மொத்த வருமானம்</span><button onClick={() => setShowIncomeModal(true)} className="px-2 py-0.5 rounded-lg bg-[#0F5149]/10 text-[#0F5149] text-[11px] font-bold">+ சேர்</button></div><div className="text-2xl font-bold text-[#0F5149] mt-1">{formatRs(totalIncome)}</div></div>
+              <div className="bg-[#FFFDF9] p-4 rounded-2xl border border-[#D4AF37]/35 glass-card"><div className="text-xs font-semibold text-[#9E1B32]">மொத்த செலவு</div><div className="text-2xl font-bold text-[#9E1B32] mt-1">{formatRs(totalExpense)}</div></div>
+              <div className="bg-[#FFFDF9] p-4 rounded-2xl border border-[#D4AF37]/35 glass-card"><div className="text-xs font-semibold text-[#5B1022]">மீதி / சேமிப்பு</div><div className={`text-2xl font-bold mt-1 ${netSavings >= 0 ? 'text-[#0F5149]' : 'text-[#9E1B32]'}`}>{netSavings >= 0 ? '+' : ''}{formatRs(netSavings)}</div></div>
             </div>
 
-            <form onSubmit={(e) => { e.preventDefault(); if (!expForm.subItem.trim() || !expForm.amount) return; const mk = expForm.date ? expForm.date.slice(0, 7) : selectedMonth; setBudgetData((p) => ({ ...p, expenses: [{ id: `exp_${Date.now()}`, ...expForm, monthKey: mk, amount: Number(expForm.amount) || 0, meterReading: showMeter ? expForm.meterReading : '' }, ...(p.expenses || [])] })); showToast('செலவு சேர்க்கப்பட்டது.'); setExpForm((p) => ({ ...p, amount: '', prevReading: '', currReading: '', meterReading: '', notes: '' })); }} className="bg-[#FFFDF9] rounded-2xl p-5 border border-[#D4AF37]/45 space-y-4">
-              <h3 className="text-base font-bold text-[#3E0A16]">விரைவுச் செலவுப் பதிவு</h3>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {BUDGET_CATEGORIES.map((c) => <button type="button" key={c.id} onClick={() => setExpForm((p) => ({ ...p, categoryId: c.id, subItem: c.subItems[0] }))} className={`flex items-center gap-2 p-2.5 rounded-xl border text-left text-xs font-semibold ${expForm.categoryId === c.id ? 'bg-[#3E0A16] text-[#F5DC93] border-[#D4AF37]' : 'bg-[#FAF6EE]'}`}><span>{c.emoji}</span><span className="truncate">{c.label}</span></button>)}
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {activeCat.subItems.map((sub) => <button type="button" key={sub} onClick={() => setExpForm((p) => ({ ...p, subItem: sub }))} className={`px-3 py-1 rounded-full text-xs font-semibold border ${expForm.subItem === sub ? 'bg-[#D4AF37] text-[#3E0A16]' : 'bg-[#FAF6EE]'}`}>{sub}</button>)}
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-                <input type="text" required value={expForm.subItem} onChange={(e) => setExpForm({ ...expForm, subItem: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border text-sm" />
-                <input type="number" required placeholder="தொகை (Rs.) *" value={expForm.amount} onChange={(e) => setExpForm({ ...expForm, amount: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border text-sm font-bold" />
-                <input type="date" required value={expForm.date} onChange={(e) => setExpForm({ ...expForm, date: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border text-sm" />
-                <select value={expForm.paymentMode} onChange={(e) => setExpForm({ ...expForm, paymentMode: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border text-sm">{PAYMENT_MODES.map((m) => <option key={m} value={m}>{m}</option>)}</select>
-              </div>
-              {showMeter && (
-                <div className="p-3 rounded-xl bg-[#FDF4DC]/80 border border-[#D4AF37]/60 grid grid-cols-3 gap-2">
-                  <input type="number" placeholder="முந்தைய வாசிப்பு" value={expForm.prevReading} onChange={(e) => handleReading('prevReading', e.target.value)} className="px-3 py-1.5 rounded-lg bg-white border text-xs" />
-                  <input type="number" placeholder="தற்போதைய வாசிப்பு" value={expForm.currReading} onChange={(e) => handleReading('currReading', e.target.value)} className="px-3 py-1.5 rounded-lg bg-white border text-xs" />
-                  <input type="text" placeholder="அலகுகள் (Units)" value={expForm.meterReading} onChange={(e) => setExpForm({ ...expForm, meterReading: e.target.value })} className="px-3 py-1.5 rounded-lg bg-white border text-xs font-bold" />
+            {categoryBreakdown.length > 0 && (
+              <div className="bg-[#FFFDF9] rounded-2xl p-5 border border-[#D4AF37]/35 shadow-sm fade-in-up grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div className="flex items-center justify-center relative">
+                  <svg viewBox="0 0 150 150" className="w-40 h-40 -rotate-90">
+                    <circle cx="75" cy="75" r="56" fill="none" stroke="#EFE6D5" strokeWidth="18" />
+                    {donutSegments.map((s) => (
+                      <circle key={s.id} cx="75" cy="75" r={s.r} fill="none" stroke={s.color} strokeWidth="18" strokeDasharray={`${s.dash} ${s.circ - s.dash}`} strokeDashoffset={-s.offset} />
+                    ))}
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                    <span className="text-[10px] text-[#7A5E57]">மொத்த செலவு</span>
+                    <span className="text-sm font-extrabold text-[#3E0A16]">{formatRs(totalExpense)}</span>
+                  </div>
                 </div>
-              )}
+                <div className="space-y-2">
+                  <h4 className="text-sm font-bold text-[#3E0A16] mb-2">செலவுப் பகிர்வு வரைபடம்</h4>
+                  {categoryBreakdown.map((c) => (
+                    <div key={c.id} className="flex items-center justify-between text-xs gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
+                        <span className="truncate font-medium text-[#3E0A16]">{c.emoji} {c.label}</span>
+                      </div>
+                      <span className="font-bold text-[#5B1022] shrink-0">{c.pct}% ({formatRs(c.spent)})</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
               <div className="flex flex-col sm:flex-row gap-2.5">
                 <input type="text" placeholder="குறிப்பு" value={expForm.notes} onChange={(e) => setExpForm({ ...expForm, notes: e.target.value })} className="flex-1 px-3 py-2 rounded-xl bg-[#FAF6EE] border text-sm" />
                 <button type="submit" className="px-6 py-2 rounded-xl bg-[#3E0A16] text-[#F5DC93] text-sm font-bold">+ செலவைப் பதிவு செய்</button>
@@ -932,27 +950,79 @@
       const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
       const [toast, setToast] = useState(null);
       const [confirmDialog, setConfirmDialog] = useState(null);
-
-      const initial = useMemo(() => {
-        try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw); } catch {}
-        return getInitialData();
-      }, []);
-
-      const [events, setEvents] = useState(initial.events || []);
-      const [moiRecords, setMoiRecords] = useState(initial.moiRecords || []);
-      const [loans, setLoans] = useState(initial.loans || []);
-      const [budgetData, setBudgetData] = useState(initial.budgetData || getInitialData().budgetData);
-      const [invitationsData, setInvitationsData] = useState(initial.invitationsData || getInitialData().invitationsData);
+      const [darkMode, setDarkMode] = useState(() => {
+        try { return localStorage.getItem('kp_dark_mode') === '1'; } catch { return false; }
+      });
 
       useEffect(() => {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ events, moiRecords, loans, budgetData, invitationsData })); } catch {}
-      }, [events, moiRecords, loans, budgetData, invitationsData]);
+        document.body.classList.toggle('dark-mode', darkMode);
+        try { localStorage.setItem('kp_dark_mode', darkMode ? '1' : '0'); } catch {}
+      }, [darkMode]);
 
-      const showToast = (msg, type = 'success') => { setToast({ msg, type }); setTimeout(() => setToast(null), 3000); };
-      const handleBackup = () => {
-        const blob = new Blob([JSON.stringify({ events, moiRecords, loans, budgetData, invitationsData }, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `kudumba-pezhai-backup-${new Date().toISOString().split('T')[0]}.json`; a.click(); URL.revokeObjectURL(url);
-        showToast('Backup பதிவிறக்கப்பட்டது!');
+      const exportMoiCsv = () => {
+        const rows = [['நிகழ்வு', 'பெயர்', 'வகை', 'தொகை (Rs.)', 'திகதி', 'குறிப்பு']];
+        moiRecords.forEach((r) => rows.push([r.eventTitle || r.eventType, r.personName, r.type === 'given' ? 'கொடுத்தது' : 'பெற்றது', r.amount, r.date, r.notes || '']));
+        const csv = '\uFEFF' + rows.map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'kudumba-pezhai-moi.csv'; a.click(); URL.revokeObjectURL(url);
+        showToast('மொய் கணக்கு Excel (CSV) கோப்பாகப் பதிவிறக்கப்பட்டது!');
+      };
+
+      const exportBudgetCsv = () => {
+        const rows = [['மாதம்', 'திகதி', 'வகை', 'விவரம்', 'தொகை (Rs.)', 'கொடுப்பனவு முறை', 'குறிப்பு']];
+        (budgetData.expenses || []).forEach((e) => {
+          const cat = BUDGET_CATEGORIES.find((c) => c.id === e.categoryId)?.label || e.categoryId;
+          rows.push([e.monthKey || '', e.date || '', cat, e.subItem || '', e.amount || 0, e.paymentMode || '', e.notes || '']);
+        });
+        const csv = '\uFEFF' + rows.map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'kudumba-pezhai-budget.csv'; a.click(); URL.revokeObjectURL(url);
+        showToast('பட்ஜெட் செலவுகள் Excel (CSV) கோப்பாகப் பதிவிறக்கப்பட்டது!');
+      };
+
+      // 4-Digit App Lock PIN Security
+      const [appPin, setAppPin] = useState(() => {
+        try { return localStorage.getItem('kp_app_pin') || ''; } catch { return ''; }
+      });
+      const [isLocked, setIsLocked] = useState(() => {
+        try { return Boolean(localStorage.getItem('kp_app_pin')); } catch { return false; }
+      });
+      const [pinInput, setPinInput] = useState('');
+      const [showPinModal, setShowPinModal] = useState(false);
+      const [newPinValue, setNewPinValue] = useState('');
+
+      const handleUnlock = (e) => {
+        e.preventDefault();
+        if (pinInput === appPin) {
+          setIsLocked(false);
+          setPinInput('');
+        } else {
+          showToast('தவறான PIN எண்! மீண்டும் முயற்சிக்கவும்.', 'error');
+          setPinInput('');
+        }
+      };
+
+      const handleSavePin = (e) => {
+        e.preventDefault();
+        if (!/^\d{4}$/.test(newPinValue)) {
+          showToast('4 இலக்க எண்களை மட்டும் உள்ளிடவும் (உ-ம்: 1234).', 'error');
+          return;
+        }
+        try { localStorage.setItem('kp_app_pin', newPinValue); } catch {}
+        setAppPin(newPinValue);
+        setNewPinValue('');
+        setShowPinModal(false);
+        showToast('🔒 4-இலக்க App Lock PIN இயக்கப்பட்டது!');
+      };
+
+      const handleRemovePin = () => {
+        try { localStorage.removeItem('kp_app_pin'); } catch {}
+        setAppPin('');
+        setIsLocked(false);
+        setShowPinModal(false);
+        showToast('App Lock PIN நீக்கப்பட்டது.');
       };
       const handleRestore = (e) => {
         const f = e.target.files?.[0]; if (!f) return;
@@ -972,50 +1042,97 @@
 
       return (
         <div className="min-h-screen flex flex-col lg:flex-row">
+          {isLocked && (
+            <div className="fixed inset-0 z-[100] bg-gradient-to-br from-[#2A060E] via-[#3E0A16] to-[#1A0409] flex items-center justify-center p-4">
+              <form onSubmit={handleUnlock} className="w-full max-w-xs bg-[#FFFDF9] rounded-3xl p-6 shadow-2xl border-2 border-[#D4AF37] text-center space-y-4">
+                <div className="w-16 h-16 mx-auto rounded-2xl bg-[#3E0A16] border border-[#D4AF37] flex items-center justify-center text-3xl overflow-hidden shadow">
+                  <img src="./icon-192.png" alt="Icon" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement.textContent = '🔒'; }} />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-[#3E0A16]">குடும்பப் பேழை</h2>
+                  <p className="text-xs text-[#7A5E57] mt-1">உள்ளே நுழைய உங்கள் 4-இலக்க PIN எண்ணை உள்ளிடவும்</p>
+                </div>
+                <input
+                  type="password"
+                  inputMode="numeric"
+                  maxLength={4}
+                  autoFocus
+                  value={pinInput}
+                  onChange={(e) => setPinInput(e.target.value.replace(/\D/g, ''))}
+                  placeholder="• • • •"
+                  className="w-full text-center tracking-[0.8em] text-2xl font-bold py-3 rounded-xl bg-[#FAF6EE] border-2 border-[#D4AF37]/60 text-[#3E0A16] outline-none"
+                />
+                <button type="submit" className="w-full py-3 rounded-xl bg-gradient-to-r from-[#3E0A16] to-[#5B1022] text-[#F5DC93] font-bold shadow">
+                  திற (Unlock)
+                </button>
+              </form>
+            </div>
+          )}
+
           <aside className="no-print hidden lg:flex lg:flex-col w-68 bg-gradient-to-b from-[#3E0A16] via-[#4D0D1C] to-[#2A060E] text-[#FAF6EE] border-r border-[#D4AF37]/30 shrink-0 sticky top-0 h-screen">
             <div className="p-6 border-b border-[#D4AF37]/25 flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37] flex items-center justify-center text-2xl">🪔</div>
+              <div className="w-11 h-11 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37] flex items-center justify-center text-2xl overflow-hidden">
+                <img src="./icon-192.png" alt="குடும்பப் பேழை" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement.textContent = '🪔'; }} />
+              </div>
               <div><h1 className="text-xl font-bold text-[#F5DC93]">குடும்பப் பேழை</h1><p className="text-[10px] text-[#E8C872]/80 uppercase">Kudumba Pezhai</p></div>
             </div>
             <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
               {navItems.map((it) => { const IC = it.icon; return <button key={it.id} onClick={() => setActiveTab(it.id)} className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold ${activeTab === it.id ? 'bg-[#D4AF37] text-[#3E0A16]' : 'text-[#FAF6EE]/85 hover:bg-white/10'}`}><IC className="w-4 h-4" /><span>{it.label}</span></button>; })}
             </nav>
             <div className="p-4 border-t border-[#D4AF37]/25 space-y-2">
+              <button onClick={() => setDarkMode((d) => !d)} className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/10 text-[#F5DC93] text-xs font-semibold hover:bg-white/20 transition">
+                {darkMode ? '☀️ ஒளிப் பயன்முறை (Light)' : '🌙 இருள் பயன்முறை (Dark)'}
+              </button>
+              <button onClick={() => setShowPinModal(true)} className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/10 text-[#E8C872] text-xs font-semibold hover:bg-white/20 transition">
+                {appPin ? '🔒 PIN பூட்டு (இயங்குகிறது)' : '🔓 PIN பூட்டு அமை'}
+              </button>
+              <button onClick={exportMoiCsv} className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#0F5149] text-[#F5DC93] text-xs font-semibold hover:opacity-90 transition">
+                📊 மொய் Excel (CSV)
+              </button>
+              <button onClick={exportBudgetCsv} className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#0F5149]/85 text-[#F5DC93] text-xs font-semibold hover:opacity-90 transition">
+                📈 பட்ஜெட் Excel (CSV)
+              </button>
               <button onClick={handleBackup} className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/10 text-[#F5DC93] text-xs font-semibold"><Icons.Download className="w-3.5 h-3.5" /> Backup</button>
               <label className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-[#D4AF37]/40 text-[#E8C872] text-xs font-semibold cursor-pointer"><Icons.Upload className="w-3.5 h-3.5" /> Restore<input type="file" accept="application/json" onChange={handleRestore} className="hidden" /></label>
             </div>
           </aside>
 
           <header className="no-print lg:hidden sticky top-0 z-40 bg-[#3E0A16] text-[#F5DC93] px-4 py-3 flex items-center justify-between border-b border-[#D4AF37]/40">
-            <div className="flex items-center gap-2"><span className="text-xl">🪔</span><span className="text-lg font-bold">குடும்பப் பேழை</span></div>
-            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-1.5 rounded-lg bg-white/10"><Icons.Menu className="w-5 h-5" /></button>
-          </header>
-
-          {mobileMenuOpen && (
-            <div className="no-print lg:hidden fixed inset-0 z-50 bg-black/60" onClick={() => setMobileMenuOpen(false)}>
-              <div className="w-64 h-full bg-[#3E0A16] text-[#FAF6EE] p-5 space-y-2" onClick={(e) => e.stopPropagation()}>
-                <div className="flex justify-between items-center pb-3 border-b border-[#D4AF37]/30"><span className="font-bold text-[#F5DC93]">🪔 குடும்பப் பேழை</span><button onClick={() => setMobileMenuOpen(false)}><Icons.X className="w-5 h-5" /></button></div>
-                {navItems.map((it) => { const IC = it.icon; return <button key={it.id} onClick={() => { setActiveTab(it.id); setMobileMenuOpen(false); }} className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold ${activeTab === it.id ? 'bg-[#D4AF37] text-[#3E0A16]' : 'text-[#FAF6EE]/85'}`}><IC className="w-4 h-4" /> {it.label}</button>; })}
-                <div className="pt-4 border-t border-[#D4AF37]/30 space-y-2">
-                  <button onClick={handleBackup} className="w-full py-2 rounded-xl bg-white/10 text-xs font-semibold text-[#F5DC93]">Backup</button>
-                  <label className="block text-center w-full py-2 rounded-xl border border-[#D4AF37]/40 text-xs font-semibold text-[#E8C872] cursor-pointer">Restore<input type="file" accept="application/json" onChange={handleRestore} className="hidden" /></label>
+          {showPinModal && (
+            <div className="no-print fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+              <div className="bg-[#FFFDF9] rounded-2xl max-w-sm w-full p-5 border border-[#D4AF37]/50 space-y-4">
+                <div className="flex justify-between items-center">
+                  <h3 className="text-base font-bold text-[#3E0A16]">🔒 App Lock PIN அமைப்பு</h3>
+                  <button onClick={() => setShowPinModal(false)}><Icons.X className="w-5 h-5" /></button>
                 </div>
+                <form onSubmit={handleSavePin} className="space-y-3">
+                  <p className="text-xs text-[#6B504A]">
+                    உங்கள் குடும்பக் கணக்குகளைப் பாதுகாக்க 4-இலக்க இரகசிய PIN எண்ணை அமைக்கலாம்.
+                  </p>
+                  <input
+                    type="password"
+                    inputMode="numeric"
+                    maxLength={4}
+                    required
+                    value={newPinValue}
+                    onChange={(e) => setNewPinValue(e.target.value.replace(/\D/g, ''))}
+                    placeholder="புதிய 4-இலக்க PIN"
+                    className="w-full text-center tracking-[0.5em] text-lg font-bold px-3 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/50"
+                  />
+                  <div className="flex justify-between items-center gap-2 pt-1">
+                    {appPin ? (
+                      <button type="button" onClick={handleRemovePin} className="px-3 py-2 rounded-lg text-xs font-bold text-[#9E1B32] bg-rose-50">
+                        PIN நீக்கு
+                      </button>
+                    ) : <span />}
+                    <button type="submit" className="px-5 py-2 rounded-xl text-xs font-bold bg-[#3E0A16] text-[#F5DC93]">
+                      சேமி
+                    </button>
+                  </div>
+                </form>
               </div>
             </div>
           )}
-
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-8 max-w-7xl w-full mx-auto">
-            {activeTab === 'dashboard' && <DashboardModule events={events} moiRecords={moiRecords} loans={loans} budgetData={budgetData} invitationsData={invitationsData} setActiveTab={setActiveTab} />}
-            {activeTab === 'events' && <FamilyEventsModule events={events} setEvents={setEvents} showToast={showToast} setConfirmDialog={setConfirmDialog} />}
-            {activeTab === 'moi' && <MoiLedgerModule moiRecords={moiRecords} setMoiRecords={setMoiRecords} showToast={showToast} setConfirmDialog={setConfirmDialog} />}
-            {activeTab === 'lending' && <LendingModule loans={loans} setLoans={setLoans} showToast={showToast} setConfirmDialog={setConfirmDialog} />}
-            {activeTab === 'budget' && <MonthlyBudgetModule budgetData={budgetData} setBudgetData={setBudgetData} showToast={showToast} setConfirmDialog={setConfirmDialog} />}
-            {activeTab === 'invitations' && <InvitationsModule invitationsData={invitationsData} setInvitationsData={setInvitationsData} moiRecords={moiRecords} showToast={showToast} setConfirmDialog={setConfirmDialog} />}
-          </main>
-
-          <nav className="no-print lg:hidden fixed bottom-0 inset-x-0 bg-[#3E0A16] border-t border-[#D4AF37]/40 px-1 py-1.5 flex justify-around z-40">
-            {navItems.map((it) => { const IC = it.icon; return <button key={it.id} onClick={() => setActiveTab(it.id)} className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold ${activeTab === it.id ? 'text-[#F5DC93] bg-white/10' : 'text-[#FAF6EE]/65'}`}><IC className="w-4 h-4" /><span className="truncate max-w-[54px]">{it.label.split(' ')[0]}</span></button>; })}
-          </nav>
 
           {toast && <div className="no-print fixed top-5 right-5 z-50 px-4 py-3 rounded-xl shadow-xl text-xs font-bold bg-[#3E0A16] text-[#F5DC93] border border-[#D4AF37]">{toast.msg}</div>}
           {confirmDialog && (

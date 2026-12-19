@@ -2,7 +2,7 @@ name: Auto Build & Publish Signed APK (Kudumba Pezhai)
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -11,6 +11,7 @@ permissions:
 jobs:
   build-and-release:
     runs-on: ubuntu-latest
+
     steps:
       - name: 1. Checkout Repository
         uses: actions/checkout@v4
@@ -18,13 +19,16 @@ jobs:
       - name: 2. Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: '20'
 
       - name: 3. Setup Java JDK 21
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
-          java-version: "21"
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: 3b. Setup Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
 
       - name: 4. Prepare Web Assets
         run: |
@@ -32,6 +36,8 @@ jobs:
           cp index.html www/index.html
           if [ -f manifest.json ]; then cp manifest.json www/manifest.json; fi
           if [ -f sw.js ]; then cp sw.js www/sw.js; fi
+          if [ -f icon-192.png ]; then cp icon-192.png www/icon-192.png; fi
+          if [ -f icon-512.png ]; then cp icon-512.png www/icon-512.png; fi
 
       - name: 5. Initialize Capacitor & Sync Android
         run: |
@@ -41,47 +47,67 @@ jobs:
           fi
           npx cap sync android
 
-      - name: 6. Generate Keystore & Build Signed Release APK
+      - name: 6. Apply Permanent App Icon & Splash Screen
+        run: |
+          ICON_FILE=""
+          if [ -f icon-512.png ]; then
+            ICON_FILE="icon-512.png"
+          elif [ -f icon-192.png ]; then
+            ICON_FILE="icon-192.png"
+          else
+            echo "ERROR: icon-512.png not found in repository root!"
+            exit 1
+          fi
+          echo "Using icon file: $ICON_FILE"
+
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          rm -f android/app/src/main/res/drawable/ic_launcher_foreground.xml
+          rm -f android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml
+          rm -f android/app/src/main/res/drawable/ic_launcher_background.xml
+
+          for dir in android/app/src/main/res/mipmap-*; do
+            if [ -d "$dir" ]; then
+              rm -f "$dir"/*.webp "$dir"/*.xml "$dir"/*.png
+              cp -f "$ICON_FILE" "$dir/ic_launcher.png"
+              cp -f "$ICON_FILE" "$dir/ic_launcher_round.png"
+              cp -f "$ICON_FILE" "$dir/ic_launcher_foreground.png"
+            fi
+          done
+
+          find android/app/src/main/res -name "splash.png" -exec cp -f "$ICON_FILE" {} \;
+          echo "All Android launcher icons and splash screens replaced successfully!"
+
+      - name: 7. Generate Keystore & Build Signed Release APK
         run: |
           cd android
-          KEYSTORE_PATH="$(pwd)/kudumba-release.keystore"
-          KEY_PASS="KudumbaPezhai2026"
-          KEY_ALIAS="kudumbapezhai"
-
-          keytool -genkeypair -v \
-            -keystore "$KEYSTORE_PATH" \
-            -alias "$KEY_ALIAS" \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000 \
-            -storepass "$KEY_PASS" \
-            -keypass "$KEY_PASS" \
-            -dname "CN=Kudumba Pezhai, OU=Family, O=KudumbaPezhai, L=Jaffna, S=Northern, C=LK"
+          keytool -genkey -v \
+            -keystore kudumba-release.keystore \
+            -alias kudumbapezhai \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass kudumba2026 -keypass kudumba2026 \
+            -dname "CN=Kudumba Pezhai, OU=Family, O=KudumbaPezhai, L=Jaffna, ST=Northern, C=LK"
 
           chmod +x gradlew
-          ./gradlew assembleRelease \
-            -Pandroid.injected.signing.store.file="$KEYSTORE_PATH" \
-            -Pandroid.injected.signing.store.password="$KEY_PASS" \
-            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$KEY_PASS"
+          for attempt in 1 2 3; do
+            echo "Gradle build attempt $attempt..."
+            ./gradlew assembleRelease \
+              -Pandroid.injected.signing.store.file=$(pwd)/kudumba-release.keystore \
+              -Pandroid.injected.signing.store.password=kudumba2026 \
+              -Pandroid.injected.signing.key.alias=kudumbapezhai \
+              -Pandroid.injected.signing.key.password=kudumba2026 && break
+            echo "Attempt $attempt failed, waiting 20s..."
+            sleep 20
+          done
 
-          APK_SRC="app/build/outputs/apk/release/app-release.apk"
-          if [ ! -f "$APK_SRC" ]; then
-            APK_SRC="app/build/outputs/apk/release/app-release-unsigned.apk"
-          fi
-          cp "$APK_SRC" ../Kudumba-Pezhai-Signed.apk
-
-      - name: 7. Upload APK Artifact
+      - name: 8. Upload Signed APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Kudumba-Pezhai-Signed-APK
-          path: Kudumba-Pezhai-Signed.apk
+          path: android/app/build/outputs/apk/release/app-release.apk
 
-      - name: 8. Publish GitHub Release with Signed APK
+      - name: 9. Publish GitHub Release with Signed APK
         uses: softprops/action-gh-release@v2
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: "குடும்பப் பேழை (Kudumba Pezhai) v1.0.${{ github.run_number }}"
-          body: "Signed Release APK — நேரடியாகப் பதிவிறக்கி நிறுவவும்."
-          files: Kudumba-Pezhai-Signed.apk
+          tag_name: v2.1.${{ github.run_number }}
+          name: "Kudumba Pezhai v2.1.${{ github.run_number }} (Signed APK)"
+          files: android/app/build/outputs/apk/release/app-release.apk

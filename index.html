@@ -11,24 +11,17 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="குடும்பப் பேழை" />
 
-  <!-- PWA Manifest & Permanent App Icon -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
 
-  <!-- Fast Preconnects & Premium Tamil Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
-  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
-  <link rel="dns-prefetch" href="https://unpkg.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Tiro+Tamil:ital@0;1&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- React 18 + Babel Standalone -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -37,11 +30,6 @@
     :root {
       --font-body: 'Noto Sans Tamil', 'Inter', system-ui, sans-serif;
       --font-serif-ta: 'Tiro Tamil', 'Noto Sans Tamil', Georgia, serif;
-      --maroon-deep: #3E0A16;
-      --maroon-mid: #5B1022;
-      --gold-royal: #D4AF37;
-      --gold-soft: #F5DC93;
-      --cream-bg: #FAF6EE;
     }
 
     * { box-sizing: border-box; }
@@ -67,29 +55,59 @@
     }
 
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-view { animation: fadeSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
 
+    @keyframes sheetSlideUp {
+      from { opacity: 0; transform: translateY(100%); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-sheet { animation: sheetSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    @keyframes backdropFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-backdrop { animation: backdropFade 0.2s ease-out; }
+
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95); }
+      from { opacity: 0; transform: scale(0.94); }
       to { opacity: 1; transform: scale(1); }
     }
     .animate-pop { animation: popIn 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
 
     .glass-card {
       background: rgba(255, 253, 249, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
     .glass-card:hover { box-shadow: 0 10px 28px -10px rgba(62, 10, 22, 0.14); }
-    .tap-scale:active { transform: scale(0.97); }
+    .tap-scale { transition: transform 0.12s ease; }
+    .tap-scale:active { transform: scale(0.96); }
+
+    /* Modern Input Styling */
+    .modern-input {
+      width: 100%;
+      padding: 0.72rem 0.95rem;
+      border-radius: 1rem;
+      background-color: #FAF6EE;
+      border: 1.5px solid rgba(212, 175, 55, 0.38);
+      font-size: 0.875rem;
+      color: #2B1316;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .modern-input:focus {
+      border-color: #5B1022;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22);
+    }
 
     /* Royal Dark Mode */
     body.dark-mode {
-      background-color: #14060A;
+      background-color: #120508;
       background-image:
         radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
         radial-gradient(rgba(212, 175, 55, 0.1) 1px, transparent 1px);
@@ -98,14 +116,14 @@
     }
     body.dark-mode .glass-card,
     body.dark-mode .bg-\[\#FFFDF9\] {
-      background: rgba(34, 11, 18, 0.95) !important;
+      background: rgba(34, 11, 18, 0.96) !important;
       color: #FAF6EE !important;
       border-color: rgba(212, 175, 55, 0.28) !important;
     }
     body.dark-mode .bg-\[\#FAF6EE\] {
       background-color: #1C080E !important;
       color: #F5DC93 !important;
-      border-color: rgba(212, 175, 55, 0.22) !important;
+      border-color: rgba(212, 175, 55, 0.24) !important;
     }
     body.dark-mode .bg-\[\#FDF4DC\],
     body.dark-mode .bg-\[\#FDF8EB\] {
@@ -117,15 +135,15 @@
     body.dark-mode .text-\[\#7A5E57\],
     body.dark-mode .text-\[\#6B504A\],
     body.dark-mode .text-\[\#8C6D63\] { color: #D7C4BA !important; }
+    body.dark-mode .modern-input,
     body.dark-mode input,
-    body.dark-mode select,
     body.dark-mode textarea {
-      background-color: #14060A !important;
+      background-color: #16070B !important;
       color: #FAF6EE !important;
-      border-color: rgba(212, 175, 55, 0.38) !important;
+      border-color: rgba(212, 175, 55, 0.36) !important;
     }
 
-    .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+    .safe-bottom { padding-bottom: max(0.55rem, env(safe-area-inset-bottom)); }
     .print-only { display: none; }
     @media print {
       .no-print { display: none !important; }
@@ -137,10 +155,7 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.45); border-radius: 999px; }
 
-    @keyframes kpPulse {
-      0%, 100% { transform: scale(1); opacity: 0.92; }
-      50% { transform: scale(1.06); opacity: 1; }
-    }
+    @keyframes kpPulse { 0%, 100% { transform: scale(1); opacity: 0.92; } 50% { transform: scale(1.06); opacity: 1; } }
     @keyframes kpSpin { to { transform: rotate(360deg); } }
   </style>
 </head>
@@ -152,7 +167,7 @@
         🪔
       </div>
       <div style="margin-top:18px;font-size:24px;font-weight:800;letter-spacing:0.5px;">குடும்பப் பேழை</div>
-      <div style="margin-top:4px;font-size:12px;color:#E8C872;opacity:0.85;">Kudumba Pezhai · தயாராகிறது...</div>
+      <div style="margin-top:4px;font-size:12px;color:#E8C872;opacity:0.85;">Kudumba Pezhai v4.0 · தயாராகிறது...</div>
       <div style="margin-top:22px;width:28px;height:28px;border:3px solid rgba(212,175,55,0.28);border-top-color:#D4AF37;border-radius:50%;animation:kpSpin 0.8s linear infinite;"></div>
     </div>
   </div>
@@ -165,6 +180,36 @@
     // =========================================================================
     const STORAGE_KEY = 'kudumba_pezhai_web_v1';
     const PIN_KEY = 'kudumba_pezhai_pin_v1';
+    const DRIVE_URL_KEY = 'kudumba_pezhai_drive_url_v1';
+    const LAST_SYNC_KEY = 'kudumba_pezhai_last_sync_v1';
+
+    const APPS_SCRIPT_CODE = `function doPost(e) {
+  try {
+    var payload = JSON.parse(e.postData.contents);
+    var folders = DriveApp.getFoldersByName('Kudumba Pezhai Backups');
+    var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder('Kudumba Pezhai Backups');
+    var fileName = 'kudumba-pezhai-latest.json';
+    var files = folder.getFilesByName(fileName);
+    var jsonStr = JSON.stringify(payload.data, null, 2);
+    if (files.hasNext()) { files.next().setContent(jsonStr); }
+    else { folder.createFile(fileName, jsonStr, MimeType.PLAIN_TEXT); }
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, syncedAt: new Date().toISOString() })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+function doGet() {
+  try {
+    var folders = DriveApp.getFoldersByName('Kudumba Pezhai Backups');
+    if (!folders.hasNext()) return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'No backup folder' })).setMimeType(ContentService.MimeType.JSON);
+    var files = folders.next().getFilesByName('kudumba-pezhai-latest.json');
+    if (!files.hasNext()) return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'No backup file' })).setMimeType(ContentService.MimeType.JSON);
+    var data = JSON.parse(files.next().getBlob().getDataAsString());
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, data: data })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message })).setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
 
     const TAMIL_MONTHS = [
       'ஜனவரி', 'பெப்ரவரி', 'மார்ச்', 'ஏப்ரல்', 'மே', 'ஜூன்',
@@ -172,12 +217,12 @@
     ];
 
     const RELATIONSHIP_CATEGORIES = [
-      { id: 'my_family', label: 'எனது குடும்பம் & பிள்ளைகள்' },
-      { id: 'parents_siblings', label: 'அப்பா, அம்மா & சகோதரர்கள்' },
-      { id: 'wife_relatives', label: 'மனைவியின் உறவினர்கள்' },
-      { id: 'mother_relatives', label: 'அம்மாவின் உறவினர்கள்' },
-      { id: 'father_relatives', label: 'அப்பாவின் உறவினர்கள்' },
-      { id: 'important_relatives', label: 'முக்கிய உறவினர்கள் & நண்பர்கள்' },
+      { id: 'my_family', label: 'எனது குடும்பம் & பிள்ளைகள்', emoji: '👨‍👩‍👧‍👦' },
+      { id: 'parents_siblings', label: 'அப்பா, அம்மா & சகோதரர்கள்', emoji: '🏠' },
+      { id: 'wife_relatives', label: 'மனைவியின் உறவினர்கள்', emoji: '💐' },
+      { id: 'mother_relatives', label: 'அம்மாவின் உறவினர்கள்', emoji: '🌺' },
+      { id: 'father_relatives', label: 'அப்பாவின் உறவினர்கள்', emoji: '🌿' },
+      { id: 'important_relatives', label: 'முக்கிய உறவினர்கள் & நண்பர்கள்', emoji: '🤝' },
     ];
 
     const EVENT_TYPES = [
@@ -200,18 +245,30 @@
     ];
 
     const BUDGET_CATEGORIES = [
-      { id: 'utilities', label: 'மின்சாரம், நீர் & எரிவாயு', emoji: '⚡', color: '#D97706', defaultLimit: 25000, subItems: ['மின்சாரம் (CEB)', 'நீர் கட்டணம் (NWSDB)', 'சமையல் எரிவாயு (Litro/Laugfs)', 'இணையம் & தொலைபேசி (SLT/Dialog)'] },
-      { id: 'education', label: 'பிள்ளைகள் கல்வி', emoji: '🎓', color: '#7C3AED', defaultLimit: 40000, subItems: ['கிட்ஸ் பார்க் (Kids Park)', 'மகளின் கெலிஸ்டா வகுப்பு', 'மகளின் மாதாந்தச் செலவு', 'பாடசாலை கட்டணம்', 'மேலதிக வகுப்பு (Tuition)'] },
-      { id: 'groceries', label: 'மளிகை & உணவு', emoji: '🛒', color: '#059669', defaultLimit: 55000, subItems: ['மளிகைப் பொருட்கள்', 'மரக்கறி & பழங்கள்', 'மீன் / இறைச்சி / முட்டை', 'பால் மா & குழந்தை உணவு', 'வெளியே உணவு / தேநீர்'] },
-      { id: 'transport', label: 'போக்குவரத்து & எரிபொருள்', emoji: '⛽', color: '#EA580C', defaultLimit: 20000, subItems: ['பெட்ரோல் / டீசல்', 'வாகனப் பராமரிப்பு', 'முச்சக்கர வண்டி / பஸ்', 'வாகனக் காப்புறுதி'] },
-      { id: 'health', label: 'மருத்துவம்', emoji: '🏥', color: '#DC2626', defaultLimit: 15000, subItems: ['மருத்துவர் ஆலோசனை', 'மருந்தகம் (Pharmacy)', 'பரிசோதனைகள் (Lab)', 'குழந்தை தடுப்பூசி'] },
-      { id: 'home', label: 'வீடு & பராமரிப்பு', emoji: '🏡', color: '#2563EB', defaultLimit: 15000, subItems: ['வீட்டுப் பராமரிப்பு', 'உடைகள் & காலணிகள்', 'வீட்டு உபயோகப் பொருட்கள்'] },
-      { id: 'savings', label: 'சீட்டு & சேமிப்பு', emoji: '🏦', color: '#0F766E', defaultLimit: 30000, subItems: ['மாதாந்த சீட்டு (Seettu)', 'பிள்ளைகள் சேமிப்பு', 'வங்கிக் கடன் தவணை', 'காப்புறுதி'] },
-      { id: 'spiritual', label: 'ஆன்மீகம் & நிகழ்வுகள்', emoji: '🪔', color: '#B45309', defaultLimit: 15000, subItems: ['கோவில் அர்ச்சனை', 'அன்பளிப்பு & மொய்', 'விருந்தினர் உபசரிப்பு'] },
+      { id: 'utilities', label: 'மின்சாரம், நீர் & எரிவாயு', emoji: '⚡', color: '#D97706', subItems: ['மின்சாரம் (CEB)', 'நீர் கட்டணம் (NWSDB)', 'சமையல் எரிவாயு (Litro/Laugfs)', 'இணையம் & தொலைபேசி'] },
+      { id: 'education', label: 'பிள்ளைகள் கல்வி', emoji: '🎓', color: '#7C3AED', subItems: ['கிட்ஸ் பார்க் (Kids Park)', 'மகளின் கெலிஸ்டா வகுப்பு', 'பாடசாலை கட்டணம்', 'மேலதிக வகுப்பு (Tuition)'] },
+      { id: 'groceries', label: 'மளிகை & உணவு', emoji: '🛒', color: '#059669', subItems: ['மளிகைப் பொருட்கள்', 'மரக்கறி & பழங்கள்', 'மீன் / இறைச்சி / முட்டை', 'பால் மா & குழந்தை உணவு'] },
+      { id: 'transport', label: 'போக்குவரத்து & எரிபொருள்', emoji: '⛽', color: '#EA580C', subItems: ['பெட்ரோல் / டீசல்', 'வாகனப் பராமரிப்பு', 'முச்சக்கர வண்டி / பஸ்', 'வாகனக் காப்புறுதி'] },
+      { id: 'health', label: 'மருத்துவம்', emoji: '🏥', color: '#DC2626', subItems: ['மருத்துவர் ஆலோசனை', 'மருந்தகம் (Pharmacy)', 'பரிசோதனைகள் (Lab)', 'குழந்தை தடுப்பூசி'] },
+      { id: 'home', label: 'வீடு & பராமரிப்பு', emoji: '🏡', color: '#2563EB', subItems: ['வீட்டுப் பராமரிப்பு', 'உடைகள் & காலணிகள்', 'வீட்டு உபயோகப் பொருட்கள்'] },
+      { id: 'savings', label: 'சீட்டு & சேமிப்பு', emoji: '🏦', color: '#0F766E', subItems: ['மாதாந்த சீட்டு (Seettu)', 'பிள்ளைகள் சேமிப்பு', 'வங்கிக் கடன் தவணை', 'காப்புறுதி'] },
+      { id: 'spiritual', label: 'ஆன்மீகம் & நிகழ்வுகள்', emoji: '🪔', color: '#B45309', subItems: ['கோவில் அர்ச்சனை', 'அன்பளிப்பு & மொய்', 'விருந்தினர் உபசரிப்பு'] },
     ];
 
-    const PAYMENT_MODES = ['பணம் (Cash)', 'வங்கி மாற்றம் (Bank Transfer)', 'அட்டை (Card)', 'QR / Online'];
-    const INCOME_SOURCES = ['மாதாந்த சம்பளம்', 'வியாபார வருமானம்', 'வட்டி வருமானம்', 'வாடகை வருமானம்', 'இதர வருமானம்'];
+    const PAYMENT_MODES = [
+      { id: 'பணம் (Cash)', label: 'பணம் (Cash)', emoji: '💵' },
+      { id: 'வங்கி மாற்றம் (Bank Transfer)', label: 'வங்கி மாற்றம் (Bank)', emoji: '🏦' },
+      { id: 'அட்டை (Card)', label: 'அட்டை (Card)', emoji: '💳' },
+      { id: 'QR / Online', label: 'QR / Online', emoji: '📱' },
+    ];
+
+    const INCOME_SOURCES = [
+      { id: 'மாதாந்த சம்பளம்', label: 'மாதாந்த சம்பளம்', emoji: '💼' },
+      { id: 'வியாபார வருமானம்', label: 'வியாபார வருமானம்', emoji: '🏪' },
+      { id: 'வட்டி வருமானம்', label: 'வட்டி வருமானம்', emoji: '📈' },
+      { id: 'வாடகை வருமானம்', label: 'வாடகை வருமானம்', emoji: '🏘️' },
+      { id: 'இதர வருமானம்', label: 'இதர வருமானம்', emoji: '✨' },
+    ];
 
     const INVITE_CATEGORIES = [
       { id: 'my_family', label: 'எனது குடும்பம்', emoji: '👨‍👩‍👧‍👦' },
@@ -223,8 +280,6 @@
       { id: 'neighbors_vip', label: 'அயலவர்கள் & முக்கியஸ்தர்கள்', emoji: '🪔' },
     ];
 
-    const INVITE_METHODS = ['நேரில் அழைப்பிதழ்', 'WhatsApp அழைப்பிதழ்', 'தொலைபேசி அழைப்பு', 'தபால்'];
-
     const INVITE_STATUSES = [
       { id: 'pending', label: 'அழைக்க வேண்டும்', color: 'bg-amber-100 text-amber-800' },
       { id: 'invited', label: 'அழைப்பு அனுப்பியது', color: 'bg-purple-100 text-purple-800' },
@@ -232,7 +287,6 @@
       { id: 'declined', label: 'வர இயலாது', color: 'bg-slate-200 text-slate-600' },
     ];
 
-    // 59 Pre-loaded Thottil Moi Records
     const THOTTIL_MOI_RAW = [
       ['கோ.சத்தியகுமார்', 50000], ['சி.தெய்வேந்திரா', 10000], ['ஐ.வைத்திலிங்கம்', 1000], ['க.கதீஸ்', 1000],
       ['சி.பிரமதேவன்', 5000], ['அ.தயாளன்', 1000], ['கோ.தயாளன்', 1000], ['வீ.அருள்ராஜா', 1000],
@@ -252,13 +306,12 @@
     ];
 
     // =========================================================================
-    // UTILITY FUNCTIONS
+    // UTILITIES
     // =========================================================================
-    const vibrate = (ms = 10) => {
-      try { if (navigator.vibrate) navigator.vibrate(ms); } catch {}
-    };
-
+    const vibrate = (ms = 10) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch {} };
     const formatRs = (a) => `Rs. ${(Number(a) || 0).toLocaleString('en-US')}`;
+    const todayIso = () => new Date().toISOString().split('T')[0];
+    const yesterdayIso = () => new Date(Date.now() - 86400000).toISOString().split('T')[0];
 
     const formatDateTamil = (s) => {
       if (!s) return '-';
@@ -267,15 +320,12 @@
       return `${d.getDate()} ${TAMIL_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
     };
 
-    const getMonthKey = (d = new Date()) =>
-      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-
+    const getMonthKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     const formatMonthKeyTamil = (k) => {
       if (!k) return '';
       const [y, m] = k.split('-').map(Number);
       return y && m && TAMIL_MONTHS[m - 1] ? `${TAMIL_MONTHS[m - 1]} ${y}` : k;
     };
-
     const shiftMonthKey = (k, delta) => {
       const [y, m] = k.split('-').map(Number);
       return getMonthKey(new Date(y, m - 1 + delta, 1));
@@ -285,8 +335,7 @@
       if (!dateStr) return 999;
       const p = dateStr.split('-').map(Number);
       if (p.length < 3) return 999;
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
+      const today = new Date(); today.setHours(0, 0, 0, 0);
       let next = new Date(today.getFullYear(), p[1] - 1, p[2]);
       if (next < today) next = new Date(today.getFullYear() + 1, p[1] - 1, p[2]);
       return Math.round((next - today) / 86400000);
@@ -296,8 +345,7 @@
       const months = Math.max(1, Math.min(120, parseInt(loan.durationMonths, 10) || 12));
       const start = new Date(loan.startDate || new Date());
       if (isNaN(start.getTime())) return [];
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
+      const today = new Date(); today.setHours(0, 0, 0, 0);
       const monthlyAmt = Math.round(((Number(loan.principal) || 0) * (Number(loan.monthlyInterestRate) || 0)) / 100);
       const list = [];
       for (let i = 1; i <= months; i++) {
@@ -305,15 +353,11 @@
         const key = `m_${i}`;
         const paidEntry = loan.payments && loan.payments[key];
         const isPaid = Boolean(paidEntry && paidEntry.paid);
-        const status = isPaid ? 'paid' : due < today ? 'overdue' : 'pending';
         list.push({
-          key,
-          monthIndex: i,
-          dueDate: due,
+          key, monthIndex: i, dueDate: due,
           shortLabel: `${TAMIL_MONTHS[due.getMonth()].slice(0, 3)} ${due.getFullYear()}`,
-          expectedAmount: monthlyAmt,
-          isPaid,
-          status,
+          expectedAmount: monthlyAmt, isPaid,
+          status: isPaid ? 'paid' : due < today ? 'overdue' : 'pending',
         });
       }
       return list;
@@ -321,17 +365,9 @@
 
     const readFileAsDataUrl = (file) =>
       new Promise((resolve, reject) => {
-        if (file.size > 4 * 1024 * 1024) {
-          reject(new Error('கோப்பின் அளவு 4MB-க்குக் குறைவாக இருக்க வேண்டும்.'));
-          return;
-        }
+        if (file.size > 4 * 1024 * 1024) { reject(new Error('கோப்பின் அளவு 4MB-க்குக் குறைவாக இருக்க வேண்டும்.')); return; }
         const reader = new FileReader();
-        reader.onload = () =>
-          resolve({
-            name: file.name,
-            type: file.type === 'application/pdf' ? 'pdf' : 'image',
-            dataUrl: reader.result,
-          });
+        reader.onload = () => resolve({ name: file.name, type: file.type === 'application/pdf' ? 'pdf' : 'image', dataUrl: reader.result });
         reader.onerror = () => reject(new Error('கோப்பைப் படிக்க முடியவில்லை.'));
         reader.readAsDataURL(file);
       });
@@ -342,15 +378,12 @@
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.click();
+      a.href = url; a.download = filename; a.click();
       URL.revokeObjectURL(url);
     };
 
     const getInitialData = () => {
       const m = getMonthKey(new Date());
-      const todayStr = new Date().toISOString().split('T')[0];
       return {
         events: [
           { id: 'ev_1', personName: 'எனது மகன்', category: 'my_family', eventType: 'birthday', date: '2026-12-09', phone: '', notes: 'மகனின் பிறந்தநாள் 🎉' },
@@ -359,10 +392,8 @@
         moiRecords: THOTTIL_MOI_RAW.map(([name, amount], idx) => ({
           id: `moi_thottil_${idx + 1}`,
           eventTitle: 'மகனுடைய தொட்டில் ஆடும் வைபவம் (31-12-2026)',
-          eventType: 'பெயர் சூட்டு & தொட்டில் ஆடும் வைபவம்',
+          eventType: MOI_EVENT_TYPES[0],
           personName: name,
-          relation: '',
-          village: '',
           type: 'received',
           amount,
           date: '2026-12-31',
@@ -370,26 +401,22 @@
         })),
         loans: [],
         budgetData: {
-          incomes: [
-            { id: 'inc_1', monthKey: m, date: `${m}-01`, source: 'மாதாந்த சம்பளம்', amount: 225000, notes: 'மாதாந்த குடும்ப வருமானம்' },
-          ],
+          incomes: [{ id: 'inc_1', monthKey: m, date: `${m}-01`, source: 'மாதாந்த சம்பளம்', amount: 225000, notes: 'மாதாந்த குடும்ப வருமானம்' }],
           expenses: [
             { id: 'exp_1', monthKey: m, date: `${m}-05`, categoryId: 'utilities', subItem: 'மின்சாரம் (CEB)', amount: 11850, paymentMode: 'QR / Online', meterReading: '142 Units', notes: 'மாதாந்த மின்சாரம்' },
             { id: 'exp_2', monthKey: m, date: `${m}-06`, categoryId: 'education', subItem: 'மகளின் கெலிஸ்டா வகுப்பு', amount: 8500, paymentMode: 'பணம் (Cash)', notes: 'கிட்ஸ் பார்க்' },
-            { id: 'exp_3', monthKey: m, date: todayStr, categoryId: 'groceries', subItem: 'மளிகைப் பொருட்கள்', amount: 24500, paymentMode: 'அட்டை (Card)', notes: 'வீட்டு மளிகை' },
+            { id: 'exp_3', monthKey: m, date: todayIso(), categoryId: 'groceries', subItem: 'மளிகைப் பொருட்கள்', amount: 24500, paymentMode: 'அட்டை (Card)', notes: 'வீட்டு மளிகை' },
           ],
         },
         invitationsData: {
-          events: [
-            { id: 'invev_1', title: 'மகனுடைய தொட்டில் ஆடும் வைபவம்', date: '2026-12-31', venue: 'எமது இல்லம்', messageTemplate: 'வணக்கம் {name} அவர்களே! எமது குடும்ப நிகழ்விற்கு அன்புடன் அழைக்கின்றோம். 🙏🪔' },
-          ],
+          events: [{ id: 'invev_1', title: 'மகனுடைய தொட்டில் ஆடும் வைபவம்', date: '2026-12-31', venue: 'எமது இல்லம்', messageTemplate: 'வணக்கம் {name} அவர்களே! எமது குடும்ப நிகழ்விற்கு அன்புடன் அழைக்கின்றோம். 🙏🪔' }],
           guests: [],
         },
       };
     };
 
     // =========================================================================
-    // CRISP INLINE SVG ICONS (ZERO EXTERNAL DEPENDENCIES)
+    // INLINE SVG ICONS
     // =========================================================================
     const SvgIcon = ({ children, className = 'w-5 h-5', strokeWidth = 2 }) => (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -398,7 +425,7 @@
     );
 
     const Icons = {
-      Dashboard: (p) => <SvgIcon {...p}><rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" /><rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" /></SvgIcon>,
+      Dashboard: (p) => <SvgIcon {...p}><rect x="3" y="3" width="7" height="9" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5" /></SvgIcon>,
       Wallet: (p) => <SvgIcon {...p}><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></SvgIcon>,
       Gift: (p) => <SvgIcon {...p}><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13" /><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /></SvgIcon>,
       CalendarHeart: (p) => <SvgIcon {...p}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h18" /><path d="M12 18.5s-3.5-2.1-3.5-4.3a2 2 0 0 1 3.5-1.3 2 2 0 0 1 3.5 1.3c0 2.2-3.5 4.3-3.5 4.3Z" /></SvgIcon>,
@@ -407,46 +434,142 @@
       Plus: (p) => <SvgIcon {...p}><path d="M5 12h14" /><path d="M12 5v14" /></SvgIcon>,
       Search: (p) => <SvgIcon {...p}><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></SvgIcon>,
       X: (p) => <SvgIcon {...p}><path d="M18 6 6 18" /><path d="m6 6 12 12" /></SvgIcon>,
+      Check: (p) => <SvgIcon {...p}><polyline points="20 6 9 17 4 12" /></SvgIcon>,
+      ChevronDown: (p) => <SvgIcon {...p}><path d="m6 9 6 6 6-6" /></SvgIcon>,
+      ChevronLeft: (p) => <SvgIcon {...p}><path d="m15 18-6-6 6-6" /></SvgIcon>,
+      ChevronRight: (p) => <SvgIcon {...p}><path d="m9 18 6-6-6-6" /></SvgIcon>,
       Trash: (p) => <SvgIcon {...p}><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /></SvgIcon>,
       Edit: (p) => <SvgIcon {...p}><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></SvgIcon>,
       Download: (p) => <SvgIcon {...p}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></SvgIcon>,
       Upload: (p) => <SvgIcon {...p}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" x2="12" y1="3" y2="15" /></SvgIcon>,
       Printer: (p) => <SvgIcon {...p}><polyline points="6 9 6 2 18 2 18 9" /><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="8" /></SvgIcon>,
-      ChevronLeft: (p) => <SvgIcon {...p}><path d="m15 18-6-6 6-6" /></SvgIcon>,
-      ChevronRight: (p) => <SvgIcon {...p}><path d="m9 18 6-6-6-6" /></SvgIcon>,
       Settings: (p) => <SvgIcon {...p}><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" /></SvgIcon>,
       Lock: (p) => <SvgIcon {...p}><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></SvgIcon>,
       MessageCircle: (p) => <SvgIcon {...p}><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></SvgIcon>,
       ClipboardList: (p) => <SvgIcon {...p}><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></SvgIcon>,
-      Mic: (p) => <SvgIcon {...p}><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" x2="12" y1="19" y2="22" /></SvgIcon>,
-      Calculator: (p) => <SvgIcon {...p}><rect x="4" y="2" width="16" height="20" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="8" x2="8.01" y1="10" y2="10" /><line x1="12" x2="12.01" y1="10" y2="10" /><line x1="16" x2="16.01" y1="10" y2="10" /><line x1="8" x2="8.01" y1="14" y2="14" /><line x1="12" x2="12.01" y1="14" y2="14" /><line x1="16" x2="16.01" y1="14" y2="14" /><line x1="8" x2="8.01" y1="18" y2="18" /><line x1="12" x2="16" y1="18" y2="18" /></SvgIcon>,
+      Cloud: (p) => <SvgIcon {...p}><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></SvgIcon>,
     };
 
     // =========================================================================
-    // ERROR BOUNDARY (PREVENTS BLANK SCREEN)
+    // MODERN 2026 REUSABLE UI: BOTTOM SHEET & CUSTOM PICKER (ZERO NATIVE SELECT)
+    // =========================================================================
+    function BottomSheet({ open, onClose, title, subtitle, children, zIndex = 'z-50' }) {
+      if (!open) return null;
+      return (
+        <div
+          className={`no-print fixed inset-0 ${zIndex} bg-[#180409]/70 backdrop-blur-sm animate-backdrop flex items-end sm:items-center justify-center sm:p-4`}
+          onClick={onClose}
+        >
+          <div
+            className="bg-[#FFFDF9] animate-sheet w-full sm:max-w-lg rounded-t-[28px] sm:rounded-3xl border-t-2 sm:border border-[#D4AF37]/60 shadow-2xl max-h-[90vh] flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Mobile Drag Handle */}
+            <div className="flex justify-center pt-3 pb-1 sm:hidden">
+              <div className="w-11 h-1.5 rounded-full bg-[#D4AF37]/50" />
+            </div>
+            {/* Header */}
+            <div className="px-5 pt-2 pb-3.5 border-b border-[#D4AF37]/25 flex items-center justify-between">
+              <div>
+                <h3 className="font-serif-tamil text-lg font-bold text-[#3E0A16]">{title}</h3>
+                {subtitle && <p className="text-[11px] text-[#7A5E57] mt-0.5">{subtitle}</p>}
+              </div>
+              <button
+                type="button"
+                onClick={() => { vibrate(8); onClose(); }}
+                className="tap-scale p-2 rounded-full bg-[#FAF6EE] hover:bg-[#FDF4DC] text-[#5B1022] border border-[#D4AF37]/30"
+              >
+                <Icons.X className="w-4 h-4" />
+              </button>
+            </div>
+            {/* Scrollable Body */}
+            <div className="p-5 overflow-y-auto space-y-4 safe-bottom">
+              {children}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function ModernPicker({ label, value, options, onChange, placeholder = 'தேர்ந்தெடுக்கவும்...' }) {
+      const [open, setOpen] = useState(false);
+      const selected = options.find((o) => o.id === value);
+
+      return (
+        <div>
+          {label && <label className="block text-[11px] font-bold text-[#5B1022] mb-1.5">{label}</label>}
+          <button
+            type="button"
+            onClick={() => { vibrate(8); setOpen(true); }}
+            className="tap-scale w-full flex items-center justify-between gap-2 px-3.5 py-3 rounded-2xl bg-[#FAF6EE] border-[1.5px] border-[#D4AF37]/40 hover:border-[#5B1022] text-left transition"
+          >
+            <span className="flex items-center gap-2.5 min-w-0">
+              {selected?.emoji && <span className="text-lg shrink-0">{selected.emoji}</span>}
+              <span className="text-sm font-semibold text-[#3E0A16] truncate">
+                {selected ? selected.label : placeholder}
+              </span>
+            </span>
+            <Icons.ChevronDown className="w-4 h-4 text-[#B87314] shrink-0" />
+          </button>
+
+          <BottomSheet
+            open={open}
+            onClose={() => setOpen(false)}
+            title={label || 'தேர்ந்தெடுக்கவும்'}
+            subtitle="கீழே உள்ள விருப்பங்களில் ஒன்றைத் தொடவும்"
+            zIndex="z-[60]"
+          >
+            <div className="grid grid-cols-1 gap-2">
+              {options.map((opt) => {
+                const isSelected = opt.id === value;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      vibrate(10);
+                      onChange(opt.id);
+                      setOpen(false);
+                    }}
+                    className={`tap-scale w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl border-2 text-left transition ${
+                      isSelected
+                        ? 'bg-gradient-to-r from-[#3E0A16] to-[#5B1022] text-[#F5DC93] border-[#D4AF37] shadow-md'
+                        : 'bg-[#FAF6EE] text-[#3E0A16] border-[#D4AF37]/25 hover:border-[#D4AF37]/70'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3 min-w-0">
+                      <span className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 ${isSelected ? 'bg-white/15' : 'bg-[#FFFDF9] border border-[#D4AF37]/30'}`}>
+                        {opt.emoji || '🪔'}
+                      </span>
+                      <span className="text-sm font-bold leading-snug">{opt.label}</span>
+                    </span>
+                    <span className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${isSelected ? 'bg-[#D4AF37] text-[#3E0A16]' : 'border-2 border-[#D4AF37]/40'}`}>
+                      {isSelected && <Icons.Check className="w-3.5 h-3.5" strokeWidth={3} />}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </BottomSheet>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // ERROR BOUNDARY & PIN LOCK
     // =========================================================================
     class AppErrorBoundary extends Component {
-      constructor(props) {
-        super(props);
-        this.state = { hasError: false, message: '' };
-      }
-      static getDerivedStateFromError(error) {
-        return { hasError: true, message: error?.message || 'Unexpected error' };
-      }
+      constructor(props) { super(props); this.state = { hasError: false, message: '' }; }
+      static getDerivedStateFromError(error) { return { hasError: true, message: error?.message || 'Unexpected error' }; }
       render() {
         if (this.state.hasError) {
           return (
             <div className="min-h-screen flex items-center justify-center p-6 bg-[#3E0A16] text-[#F5DC93]">
-              <div className="max-w-md w-full bg-[#2A060E] border border-[#D4AF37] rounded-2xl p-6 text-center space-y-4">
+              <div className="max-w-md w-full bg-[#2A060E] border border-[#D4AF37] rounded-3xl p-6 text-center space-y-4">
                 <div className="text-4xl">🪔</div>
                 <h2 className="font-serif-tamil text-xl font-bold">சிறிய தொழில்நுட்பப் பிழை</h2>
                 <p className="text-xs text-[#F5DC93]/80">{this.state.message}</p>
-                <button
-                  onClick={() => window.location.reload()}
-                  className="px-5 py-2.5 rounded-xl bg-[#D4AF37] text-[#3E0A16] text-xs font-extrabold"
-                >
-                  மீண்டும் ஏற்று (Reload)
-                </button>
+                <button onClick={() => window.location.reload()} className="px-5 py-2.5 rounded-xl bg-[#D4AF37] text-[#3E0A16] text-xs font-extrabold">மீண்டும் ஏற்று</button>
               </div>
             </div>
           );
@@ -455,9 +578,6 @@
       }
     }
 
-    // =========================================================================
-    // 4-DIGIT PIN LOCK SCREEN
-    // =========================================================================
     function PinLockScreen({ savedPin, onUnlock }) {
       const [entered, setEntered] = useState('');
       const [err, setErr] = useState(false);
@@ -469,13 +589,8 @@
         setEntered(next);
         setErr(false);
         if (next.length === 4) {
-          if (next === savedPin) {
-            onUnlock();
-          } else {
-            vibrate(40);
-            setErr(true);
-            setTimeout(() => setEntered(''), 400);
-          }
+          if (next === savedPin) onUnlock();
+          else { vibrate(40); setErr(true); setTimeout(() => setEntered(''), 400); }
         }
       };
 
@@ -484,31 +599,16 @@
           <div className="text-4xl mb-2">🔒</div>
           <h2 className="font-serif-tamil text-2xl font-bold">குடும்பப் பேழை</h2>
           <p className="text-xs text-[#E8C872]/80 mt-1">உங்கள் 4-இலக்க PIN எண்ணை உள்ளிடவும்</p>
-
           <div className="flex gap-3 my-6">
             {[0, 1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className={`w-4 h-4 rounded-full border-2 transition ${
-                  err ? 'border-rose-500 bg-rose-500' : entered.length > i ? 'border-[#D4AF37] bg-[#D4AF37]' : 'border-[#D4AF37]/50'
-                }`}
-              />
+              <div key={i} className={`w-4 h-4 rounded-full border-2 transition ${err ? 'border-rose-500 bg-rose-500' : entered.length > i ? 'border-[#D4AF37] bg-[#D4AF37]' : 'border-[#D4AF37]/50'}`} />
             ))}
           </div>
           {err && <div className="text-xs text-rose-400 font-bold mb-3">தவறான PIN எண்!</div>}
-
           <div className="grid grid-cols-3 gap-3 max-w-[240px] w-full">
             {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((k, idx) =>
-              k === '' ? (
-                <div key={idx} />
-              ) : (
-                <button
-                  key={idx}
-                  onClick={() => (k === '⌫' ? setEntered((e) => e.slice(0, -1)) : handleDigit(k))}
-                  className="tap-scale h-14 rounded-2xl bg-white/10 hover:bg-white/20 border border-[#D4AF37]/30 text-lg font-bold"
-                >
-                  {k}
-                </button>
+              k === '' ? <div key={idx} /> : (
+                <button key={idx} onClick={() => (k === '⌫' ? setEntered((e) => e.slice(0, -1)) : handleDigit(k))} className="tap-scale h-14 rounded-2xl bg-white/10 hover:bg-white/20 border border-[#D4AF37]/30 text-lg font-bold">{k}</button>
               )
             )}
           </div>
@@ -517,7 +617,7 @@
     }
 
     // =========================================================================
-    // MODULE 1: முகப்பு (DASHBOARD WITH SAVINGS RING & LIVE INSIGHTS)
+    // MODULE 1: முகப்பு (DASHBOARD)
     // =========================================================================
     function DashboardModule({ events, moiRecords, loans, budgetData, invitationsData, setActiveTab }) {
       const m = getMonthKey(new Date());
@@ -531,21 +631,14 @@
       const activeLoansPrincipal = loans.filter((l) => l.status !== 'settled').reduce((s, l) => s + (Number(l.principal) || 0), 0);
 
       const upcomingEvents = useMemo(
-        () =>
-          events
-            .map((e) => ({ ...e, daysLeft: getDaysUntilAnnualEvent(e.date) }))
-            .sort((a, b) => a.daysLeft - b.daysLeft)
-            .slice(0, 3),
+        () => events.map((e) => ({ ...e, daysLeft: getDaysUntilAnnualEvent(e.date) })).sort((a, b) => a.daysLeft - b.daysLeft).slice(0, 3),
         [events]
       );
 
-      const ringR = 36;
-      const ringC = 2 * Math.PI * ringR;
-      const ringDash = (savingsPct / 100) * ringC;
+      const ringR = 36, ringC = 2 * Math.PI * ringR, ringDash = (savingsPct / 100) * ringC;
 
       return (
         <div className="space-y-5 animate-view">
-          {/* Hero Banner */}
           <div className="bg-gradient-to-br from-[#3E0A16] via-[#5B1022] to-[#2A060E] text-[#FAF6EE] rounded-3xl p-5 sm:p-6 shadow-xl border border-[#D4AF37]/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-2xl border-2 border-[#D4AF37] bg-[#D4AF37]/15 flex items-center justify-center overflow-hidden shrink-0 shadow-lg">
@@ -553,15 +646,12 @@
                 <span style={{ display: 'none' }} className="text-3xl">🪔</span>
               </div>
               <div>
-                <div className="text-[11px] font-bold text-[#E8C872] tracking-wide">
-                  🪔 {formatDateTamil(new Date().toISOString().split('T')[0])}
-                </div>
+                <div className="text-[11px] font-bold text-[#E8C872] tracking-wide">🪔 {formatDateTamil(todayIso())}</div>
                 <h2 className="font-serif-tamil text-2xl font-bold text-[#F5DC93] mt-0.5">வணக்கம்! குடும்பப் பேழை</h2>
-                <p className="text-xs text-[#FAF6EE]/80 mt-0.5">மாதாந்த பட்ஜெட், மொய் ஏடு, கடன் &amp; குடும்ப நிகழ்வுகள்</p>
+                <p className="text-xs text-[#FAF6EE]/80 mt-0.5">நவீன தமிழ் குடும்ப நிதி &amp; நிகழ்வுப் பேழை</p>
               </div>
             </div>
 
-            {/* Savings Ring */}
             <div className="flex items-center gap-3 bg-white/10 px-4 py-2.5 rounded-2xl border border-[#D4AF37]/30 self-start sm:self-auto">
               <div className="relative w-16 h-16 shrink-0">
                 <svg viewBox="0 0 90 90" className="w-full h-full -rotate-90">
@@ -578,26 +668,22 @@
             </div>
           </div>
 
-          {/* 4 Quick KPI Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             <button onClick={() => setActiveTab('budget')} className="tap-scale glass-card p-4 rounded-2xl border border-[#D4AF37]/40 text-left">
               <div className="text-xs font-bold text-[#9E1B32]">💰 இம்மாத செலவு</div>
               <div className="font-serif-tamil text-xl font-bold text-[#3E0A16] mt-1">{formatRs(monthExp)}</div>
               <div className="text-[11px] text-[#7A5E57] mt-0.5">வருமானம்: {formatRs(monthInc)}</div>
             </button>
-
             <button onClick={() => setActiveTab('moi')} className="tap-scale glass-card p-4 rounded-2xl border border-[#D4AF37]/40 text-left">
               <div className="text-xs font-bold text-[#0F5149]">🎁 மொய் வரவு</div>
               <div className="font-serif-tamil text-xl font-bold text-[#0F5149] mt-1">{formatRs(moiReceived)}</div>
               <div className="text-[11px] text-[#7A5E57] mt-0.5">{moiRecords.length} பதிவுகள் · கொடுத்தது {formatRs(moiGiven)}</div>
             </button>
-
             <button onClick={() => setActiveTab('lending')} className="tap-scale glass-card p-4 rounded-2xl border border-[#D4AF37]/40 text-left">
               <div className="text-xs font-bold text-[#B87314]">🏦 கடன் முதல்</div>
               <div className="font-serif-tamil text-xl font-bold text-[#3E0A16] mt-1">{formatRs(activeLoansPrincipal)}</div>
-              <div className="text-[11px] text-[#7A5E57] mt-0.5">{loans.filter((l) => l.status !== 'settled').length} செயலில் உள்ள கடன்கள்</div>
+              <div className="text-[11px] text-[#7A5E57] mt-0.5">{loans.filter((l) => l.status !== 'settled').length} செயலில்</div>
             </button>
-
             <button onClick={() => setActiveTab('invitations')} className="tap-scale glass-card p-4 rounded-2xl border border-[#D4AF37]/40 text-left">
               <div className="text-xs font-bold text-[#5B1022]">✉️ அழைப்பிதழ்</div>
               <div className="font-serif-tamil text-xl font-bold text-[#3E0A16] mt-1">{(invitationsData?.guests || []).length}</div>
@@ -605,61 +691,53 @@
             </button>
           </div>
 
-          {/* Upcoming Events */}
           <div className="glass-card rounded-2xl p-5 border border-[#D4AF37]/35 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="font-serif-tamil text-base font-bold text-[#3E0A16]">வரவிருக்கும் குடும்ப நிகழ்வுகள்</h3>
               <button onClick={() => setActiveTab('events')} className="text-xs font-bold text-[#5B1022] hover:underline">அனைத்தும் →</button>
             </div>
-            {upcomingEvents.length === 0 ? (
-              <p className="text-xs text-[#7A5E57]">நிகழ்வுகள் எதுவும் இல்லை.</p>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                {upcomingEvents.map((ev) => {
-                  const t = EVENT_TYPES.find((x) => x.id === ev.eventType);
-                  return (
-                    <div key={ev.id} className="p-3.5 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/30 flex items-center justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="text-sm font-bold text-[#3E0A16] truncate">{t?.emoji || '🪔'} {ev.personName}</div>
-                        <div className="text-[11px] text-[#7A5E57]">{formatDateTamil(ev.date)}</div>
-                      </div>
-                      <span className="px-2.5 py-1 rounded-full bg-[#3E0A16] text-[#F5DC93] text-[10px] font-bold shrink-0">
-                        {ev.daysLeft === 0 ? 'இன்று!' : `${ev.daysLeft} நாட்கள்`}
-                      </span>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {upcomingEvents.map((ev) => {
+                const t = EVENT_TYPES.find((x) => x.id === ev.eventType);
+                return (
+                  <div key={ev.id} className="p-3.5 rounded-2xl bg-[#FAF6EE] border border-[#D4AF37]/30 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold text-[#3E0A16] truncate">{t?.emoji || '🪔'} {ev.personName}</div>
+                      <div className="text-[11px] text-[#7A5E57]">{formatDateTamil(ev.date)}</div>
                     </div>
-                  );
-                })}
-              </div>
-            )}
+                    <span className="px-2.5 py-1 rounded-full bg-[#3E0A16] text-[#F5DC93] text-[10px] font-bold shrink-0">
+                      {ev.daysLeft === 0 ? 'இன்று!' : `${ev.daysLeft} நாட்கள்`}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       );
     }
 
     // =========================================================================
-    // MODULE 2: குடும்ப நிகழ்வுகள் (FAMILY EVENTS)
+    // MODULE 2: குடும்ப நிகழ்வுகள் (MODERN BOTTOM SHEET & CUSTOM PICKERS)
     // =========================================================================
     function FamilyEventsModule({ events, setEvents, showToast, setConfirmDialog }) {
       const [selectedCategory, setSelectedCategory] = useState('all');
-      const [showModal, setShowModal] = useState(false);
-      const [form, setForm] = useState({ personName: '', category: 'my_family', eventType: 'birthday', date: new Date().toISOString().split('T')[0], phone: '', notes: '' });
+      const [showSheet, setShowSheet] = useState(false);
+      const [form, setForm] = useState({ personName: '', category: 'my_family', eventType: 'birthday', date: todayIso(), phone: '', notes: '' });
 
       const filtered = useMemo(
-        () =>
-          events
-            .map((e) => ({ ...e, daysLeft: getDaysUntilAnnualEvent(e.date) }))
-            .filter((e) => selectedCategory === 'all' || e.category === selectedCategory)
-            .sort((a, b) => a.daysLeft - b.daysLeft),
+        () => events.map((e) => ({ ...e, daysLeft: getDaysUntilAnnualEvent(e.date) })).filter((e) => selectedCategory === 'all' || e.category === selectedCategory).sort((a, b) => a.daysLeft - b.daysLeft),
         [events, selectedCategory]
       );
 
       const handleSave = (e) => {
         e.preventDefault();
         if (!form.personName.trim() || !form.date) return;
+        vibrate(12);
         setEvents((p) => [...p, { id: `ev_${Date.now()}`, ...form }]);
         showToast('புதிய குடும்ப நிகழ்வு சேர்க்கப்பட்டது.');
-        setShowModal(false);
-        setForm({ personName: '', category: 'my_family', eventType: 'birthday', date: new Date().toISOString().split('T')[0], phone: '', notes: '' });
+        setShowSheet(false);
+        setForm({ personName: '', category: 'my_family', eventType: 'birthday', date: todayIso(), phone: '', notes: '' });
       };
 
       return (
@@ -669,109 +747,112 @@
               <h2 className="font-serif-tamil text-2xl font-bold text-[#3E0A16]">குடும்ப நிகழ்வுகள் &amp; ஞாபகமூட்டல்கள்</h2>
               <p className="text-xs text-[#7A5E57]">பிறந்தநாள், திருமண நாள் மற்றும் முக்கிய குடும்ப தினங்கள்</p>
             </div>
-            <button onClick={() => setShowModal(true)} className="tap-scale inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#3E0A16] to-[#5B1022] text-[#F5DC93] text-xs font-bold shadow self-start">
+            <button onClick={() => { vibrate(8); setShowSheet(true); }} className="tap-scale inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#3E0A16] to-[#5B1022] text-[#F5DC93] text-xs font-bold shadow-md self-start">
               <Icons.Plus className="w-4 h-4" /> புதிய நிகழ்வு
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
-            <button onClick={() => setSelectedCategory('all')} className={`px-3 py-1.5 rounded-full text-xs font-semibold ${selectedCategory === 'all' ? 'bg-[#3E0A16] text-[#F5DC93]' : 'bg-[#FFFDF9] text-[#5B1022] border border-[#D4AF37]/35'}`}>அனைத்தும்</button>
+          <div className="flex gap-2 overflow-x-auto pb-1">
+            <button onClick={() => setSelectedCategory('all')} className={`shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold transition ${selectedCategory === 'all' ? 'bg-[#3E0A16] text-[#F5DC93] shadow' : 'bg-[#FFFDF9] text-[#5B1022] border border-[#D4AF37]/35'}`}>✨ அனைத்தும்</button>
             {RELATIONSHIP_CATEGORIES.map((c) => (
-              <button key={c.id} onClick={() => setSelectedCategory(c.id)} className={`px-3 py-1.5 rounded-full text-xs font-semibold ${selectedCategory === c.id ? 'bg-[#3E0A16] text-[#F5DC93]' : 'bg-[#FFFDF9] text-[#5B1022] border border-[#D4AF37]/35'}`}>{c.label}</button>
+              <button key={c.id} onClick={() => setSelectedCategory(c.id)} className={`shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold transition ${selectedCategory === c.id ? 'bg-[#3E0A16] text-[#F5DC93] shadow' : 'bg-[#FFFDF9] text-[#5B1022] border border-[#D4AF37]/35'}`}>{c.emoji} {c.label}</button>
             ))}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((ev) => {
               const t = EVENT_TYPES.find((x) => x.id === ev.eventType);
+              const cat = RELATIONSHIP_CATEGORIES.find((c) => c.id === ev.category);
               return (
-                <div key={ev.id} className="glass-card rounded-2xl p-4 border border-[#D4AF37]/35 space-y-2">
+                <div key={ev.id} className="glass-card rounded-2xl p-4 border border-[#D4AF37]/35 space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="font-bold text-[#3E0A16]">{t?.emoji || '🪔'} {ev.personName}</div>
-                      <div className="text-[11px] text-[#7A5E57]">{formatDateTamil(ev.date)}</div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-11 h-11 rounded-2xl bg-[#FAF6EE] border border-[#D4AF37]/40 flex items-center justify-center text-2xl shrink-0">{t?.emoji || '🪔'}</div>
+                      <div>
+                        <div className="font-bold text-[#3E0A16]">{ev.personName}</div>
+                        <div className="text-[11px] text-[#7A5E57]">{cat?.label || ''} · {formatDateTamil(ev.date)}</div>
+                      </div>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FDF4DC] text-[#B87314] border border-[#D4AF37]/40">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FDF4DC] text-[#B87314] border border-[#D4AF37]/40 shrink-0">
                       {ev.daysLeft === 0 ? 'இன்று!' : `${ev.daysLeft} நாட்கள்`}
                     </span>
                   </div>
-                  {ev.notes && <p className="text-xs text-[#6B504A] bg-[#FAF6EE] p-2 rounded-xl">{ev.notes}</p>}
+                  {ev.notes && <p className="text-xs text-[#6B504A] bg-[#FAF6EE] p-2.5 rounded-xl">{ev.notes}</p>}
                   <div className="flex items-center justify-between pt-2 border-t border-[#D4AF37]/20">
                     {ev.phone ? <a href={`tel:${ev.phone}`} className="text-xs font-bold text-[#0F5149]">📞 {ev.phone}</a> : <span className="text-[11px] text-[#8C6D63]">-</span>}
-                    <button onClick={() => setConfirmDialog({ title: 'நிகழ்வை நீக்கவா?', message: `"${ev.personName}" நிகழ்வை நீக்கவா?`, onConfirm: () => { setEvents((p) => p.filter((x) => x.id !== ev.id)); setConfirmDialog(null); } })} className="p-1 text-[#9E1B32]"><Icons.Trash className="w-4 h-4" /></button>
+                    <button onClick={() => setConfirmDialog({ title: 'நிகழ்வை நீக்கவா?', message: `"${ev.personName}" நிகழ்வை நீக்கவா?`, onConfirm: () => { setEvents((p) => p.filter((x) => x.id !== ev.id)); setConfirmDialog(null); } })} className="p-1.5 rounded-lg text-[#9E1B32]"><Icons.Trash className="w-4 h-4" /></button>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          {showModal && (
-            <div className="fixed inset-0 bg-[#2A0810]/60 z-50 flex items-center justify-center p-4">
-              <div className="bg-[#FFFDF9] animate-pop rounded-2xl max-w-md w-full p-6 border border-[#D4AF37]/45">
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className="font-serif-tamil text-lg font-bold text-[#3E0A16]">புதிய குடும்ப நிகழ்வு</h3>
-                  <button onClick={() => setShowModal(false)}><Icons.X className="w-5 h-5" /></button>
-                </div>
-                <form onSubmit={handleSave} className="space-y-3">
-                  <input type="text" required placeholder="பெயர் *" value={form.personName} onChange={(e) => setForm({ ...form, personName: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm">
-                    {RELATIONSHIP_CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
-                  </select>
-                  <select value={form.eventType} onChange={(e) => setForm({ ...form, eventType: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm">
-                    {EVENT_TYPES.map((t) => <option key={t.id} value={t.id}>{t.emoji} {t.label}</option>)}
-                  </select>
-                  <div className="grid grid-cols-2 gap-2">
-                    <input type="date" required value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                    <input type="text" placeholder="தொலைபேசி" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  </div>
-                  <input type="text" placeholder="குறிப்பு" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  <div className="flex justify-end gap-2 pt-2">
-                    <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 text-sm">ரத்து</button>
-                    <button type="submit" className="px-5 py-2 rounded-xl text-sm font-bold bg-[#3E0A16] text-[#F5DC93]">சேமி</button>
-                  </div>
-                </form>
+          <BottomSheet open={showSheet} onClose={() => setShowSheet(false)} title="புதிய குடும்ப நிகழ்வு" subtitle="உறவு முறை & நிகழ்வு வகையைத் தேர்ந்தெடுக்கவும்">
+            <form onSubmit={handleSave} className="space-y-3.5">
+              <div>
+                <label className="block text-[11px] font-bold text-[#5B1022] mb-1">பெயர் *</label>
+                <input type="text" required placeholder="உ-ம்: எனது மகன்" value={form.personName} onChange={(e) => setForm({ ...form, personName: e.target.value })} className="modern-input" />
               </div>
-            </div>
-          )}
+
+              <ModernPicker
+                label="உறவு முறை (Relationship)"
+                value={form.category}
+                options={RELATIONSHIP_CATEGORIES}
+                onChange={(val) => setForm({ ...form, category: val })}
+              />
+
+              <ModernPicker
+                label="நிகழ்வு வகை (Event Type)"
+                value={form.eventType}
+                options={EVENT_TYPES}
+                onChange={(val) => setForm({ ...form, eventType: val })}
+              />
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-[11px] font-bold text-[#5B1022] mb-1">திகதி *</label>
+                  <input type="date" required value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className="modern-input" />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-[#5B1022] mb-1">தொலைபேசி</label>
+                  <input type="text" placeholder="077 XXX XXXX" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="modern-input" />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-[#5B1022] mb-1">குறிப்பு</label>
+                <input type="text" placeholder="விசேஷ குறிப்பு..." value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="modern-input" />
+              </div>
+
+              <button type="submit" className="tap-scale w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#3E0A16] to-[#5B1022] text-[#F5DC93] text-sm font-extrabold shadow-lg">
+                ✓ நிகழ்வைச் சேமி
+              </button>
+            </form>
+          </BottomSheet>
         </div>
       );
     }
 
     // =========================================================================
-    // MODULE 3: மொய் கணக்கு (RECIPROCAL GIFT LEDGER + CALCULATOR + VOICE + CSV)
+    // MODULE 3: மொய் கணக்கு (RECIPROCAL LEDGER + BOTTOM SHEET + CALCULATOR)
     // =========================================================================
     function MoiLedgerModule({ moiRecords, setMoiRecords, showToast, setConfirmDialog }) {
       const [search, setSearch] = useState('');
       const [filterType, setFilterType] = useState('all');
-      const [showModal, setShowModal] = useState(false);
+      const [showSheet, setShowSheet] = useState(false);
       const [calcTarget, setCalcTarget] = useState(null);
       const [calcExtra, setCalcExtra] = useState(2000);
-      const [form, setForm] = useState({
-        eventTitle: 'மகனுடைய தொட்டில் ஆடும் வைபவம் (31-12-2026)',
-        eventType: MOI_EVENT_TYPES[0],
-        personName: '',
-        type: 'received',
-        amount: '',
-        date: new Date().toISOString().split('T')[0],
-        notes: '',
-      });
+      const [form, setForm] = useState({ eventTitle: 'மகனுடைய தொட்டில் ஆடும் வைபவம் (31-12-2026)', personName: '', type: 'received', amount: '', date: todayIso(), notes: '' });
 
       const totals = useMemo(() => {
         let given = 0, received = 0;
-        moiRecords.forEach((r) => {
-          if (r.type === 'given') given += Number(r.amount) || 0;
-          else received += Number(r.amount) || 0;
-        });
+        moiRecords.forEach((r) => { if (r.type === 'given') given += Number(r.amount) || 0; else received += Number(r.amount) || 0; });
         return { given, received, net: received - given };
       }, [moiRecords]);
 
       const filtered = useMemo(() => {
         const q = search.trim().toLowerCase();
-        return moiRecords.filter((r) => {
-          const matchType = filterType === 'all' || r.type === filterType;
-          const matchQ = !q || (r.personName || '').toLowerCase().includes(q) || (r.eventTitle || '').toLowerCase().includes(q);
-          return matchType && matchQ;
-        });
+        return moiRecords.filter((r) => (filterType === 'all' || r.type === filterType) && (!q || (r.personName || '').toLowerCase().includes(q) || (r.eventTitle || '').toLowerCase().includes(q)));
       }, [moiRecords, search, filterType]);
 
       const handleSave = (e) => {
@@ -780,7 +861,7 @@
         vibrate(12);
         setMoiRecords((p) => [{ id: `moi_${Date.now()}`, ...form, amount: Number(form.amount) || 0 }, ...p]);
         showToast('மொய் பதிவு சேர்க்கப்பட்டது.');
-        setShowModal(false);
+        setShowSheet(false);
         setForm((p) => ({ ...p, personName: '', amount: '', notes: '' }));
       };
 
@@ -792,13 +873,10 @@
               <p className="text-xs text-[#7A5E57]">59+ தொட்டில் மொய் பதிவுகள், மொய் கணிப்பான் &amp; Excel ஏற்றுமதி</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => exportCsvFile('kudumba-pezhai-moi.csv', ['பெயர்', 'நிகழ்வு', 'வகை', 'தொகை (Rs.)', 'திகதி', 'குறிப்பு'], moiRecords.map((r) => [r.personName, r.eventTitle, r.type === 'given' ? 'கொடுத்தது' : 'பெற்றது', r.amount, r.date, r.notes || '']))}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0F5149] text-white text-xs font-bold"
-              >
+              <button onClick={() => exportCsvFile('kudumba-pezhai-moi.csv', ['பெயர்', 'நிகழ்வு', 'வகை', 'தொகை (Rs.)', 'திகதி', 'குறிப்பு'], moiRecords.map((r) => [r.personName, r.eventTitle, r.type === 'given' ? 'கொடுத்தது' : 'பெற்றது', r.amount, r.date, r.notes || '']))} className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-[#0F5149] text-white text-xs font-bold">
                 <Icons.Download className="w-4 h-4" /> Excel (CSV)
               </button>
-              <button onClick={() => setShowModal(true)} className="tap-scale inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#3E0A16] to-[#5B1022] text-[#F5DC93] text-xs font-bold shadow">
+              <button onClick={() => { vibrate(8); setShowSheet(true); }} className="tap-scale inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#3E0A16] to-[#5B1022] text-[#F5DC93] text-xs font-bold shadow">
                 <Icons.Plus className="w-4 h-4" /> புதிய மொய் பதிவு
               </button>
             </div>
@@ -806,219 +884,160 @@
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="glass-card p-4 rounded-2xl border border-[#D4AF37]/35">
-              <div className="text-xs font-bold text-[#0F5149]">பெற்ற மொய் (Received)</div>
+              <div className="text-xs font-bold text-[#0F5149]">பெற்ற மொய்</div>
               <div className="font-serif-tamil text-2xl font-bold text-[#0F5149] mt-1">{formatRs(totals.received)}</div>
             </div>
             <div className="glass-card p-4 rounded-2xl border border-[#D4AF37]/35">
-              <div className="text-xs font-bold text-[#9E1B32]">கொடுத்த மொய் (Given)</div>
+              <div className="text-xs font-bold text-[#9E1B32]">கொடுத்த மொய்</div>
               <div className="font-serif-tamil text-2xl font-bold text-[#9E1B32] mt-1">{formatRs(totals.given)}</div>
             </div>
             <div className="glass-card p-4 rounded-2xl border border-[#D4AF37]/35">
-              <div className="text-xs font-bold text-[#5B1022]">நிகர வித்தியாசம் (Net)</div>
+              <div className="text-xs font-bold text-[#5B1022]">நிகர வித்தியாசம்</div>
               <div className={`font-serif-tamil text-2xl font-bold mt-1 ${totals.net >= 0 ? 'text-[#0F5149]' : 'text-[#9E1B32]'}`}>{totals.net >= 0 ? '+' : ''}{formatRs(totals.net)}</div>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2.5">
             <div className="flex gap-1.5">
-              {[
-                { id: 'all', label: `அனைத்தும் (${moiRecords.length})` },
-                { id: 'received', label: 'பெற்றது' },
-                { id: 'given', label: 'கொடுத்தது' },
-              ].map((t) => (
-                <button key={t.id} onClick={() => setFilterType(t.id)} className={`px-3 py-2 rounded-xl text-xs font-bold ${filterType === t.id ? 'bg-[#3E0A16] text-[#F5DC93]' : 'bg-[#FFFDF9] text-[#5B1022] border border-[#D4AF37]/35'}`}>
-                  {t.label}
-                </button>
+              {[{ id: 'all', label: `அனைத்தும் (${moiRecords.length})` }, { id: 'received', label: 'பெற்றது' }, { id: 'given', label: 'கொடுத்தது' }].map((t) => (
+                <button key={t.id} onClick={() => setFilterType(t.id)} className={`px-3.5 py-2 rounded-2xl text-xs font-bold ${filterType === t.id ? 'bg-[#3E0A16] text-[#F5DC93]' : 'bg-[#FFFDF9] text-[#5B1022] border border-[#D4AF37]/35'}`}>{t.label}</button>
               ))}
             </div>
-            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="பெயர் அல்லது நிகழ்வு தேடுங்கள்..." className="flex-1 px-4 py-2 rounded-xl bg-[#FFFDF9] border border-[#D4AF37]/35 text-sm outline-none" />
+            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="பெயர் அல்லது நிகழ்வு தேடுங்கள்..." className="modern-input flex-1" />
           </div>
 
           <div className="space-y-2">
             {filtered.map((r, i) => (
-              <div key={r.id} className="glass-card p-3.5 rounded-xl border border-[#D4AF37]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div key={r.id} className="glass-card p-3.5 rounded-2xl border border-[#D4AF37]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <div className="text-sm font-bold text-[#3E0A16]">{i + 1}. {r.personName}</div>
                   <div className="text-[11px] text-[#7A5E57]">{r.eventTitle} · {formatDateTamil(r.date)}</div>
                 </div>
                 <div className="flex items-center justify-end gap-2">
-                  <span className={`text-sm font-extrabold ${r.type === 'given' ? 'text-[#9E1B32]' : 'text-[#0F5149]'}`}>
-                    {r.type === 'given' ? '-' : '+'}{formatRs(r.amount)}
-                  </span>
-                  {r.type !== 'given' && (
-                    <button onClick={() => setCalcTarget(r)} className="px-2.5 py-1 rounded-lg bg-[#FDF4DC] text-[#3E0A16] border border-[#D4AF37]/60 text-[11px] font-bold">
-                      கணிப்பான்
-                    </button>
-                  )}
-                  <button onClick={() => setConfirmDialog({ title: 'மொய் பதிவை நீக்கவா?', message: `${r.personName} (${formatRs(r.amount)}) நீக்கவா?`, onConfirm: () => { setMoiRecords((p) => p.filter((x) => x.id !== r.id)); setConfirmDialog(null); } })} className="p-1 text-[#9E1B32]"><Icons.Trash className="w-4 h-4" /></button>
+                  <span className={`text-sm font-extrabold ${r.type === 'given' ? 'text-[#9E1B32]' : 'text-[#0F5149]'}`}>{r.type === 'given' ? '-' : '+'}{formatRs(r.amount)}</span>
+                  {r.type !== 'given' && <button onClick={() => setCalcTarget(r)} className="px-3 py-1.5 rounded-xl bg-[#FDF4DC] text-[#3E0A16] border border-[#D4AF37]/60 text-[11px] font-bold">கணிப்பான்</button>}
+                  <button onClick={() => setConfirmDialog({ title: 'மொய் பதிவை நீக்கவா?', message: `${r.personName} (${formatRs(r.amount)}) நீக்கவா?`, onConfirm: () => { setMoiRecords((p) => p.filter((x) => x.id !== r.id)); setConfirmDialog(null); } })} className="p-1.5 text-[#9E1B32]"><Icons.Trash className="w-4 h-4" /></button>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Reciprocal Calculator Modal */}
-          {calcTarget && (
-            <div className="fixed inset-0 bg-[#2A0810]/65 z-50 flex items-center justify-center p-4" onClick={() => setCalcTarget(null)}>
-              <div className="bg-[#FFFDF9] animate-pop rounded-2xl max-w-md w-full p-5 border border-[#D4AF37]/50 space-y-4" onClick={(e) => e.stopPropagation()}>
-                <div className="flex justify-between items-center">
-                  <h3 className="font-serif-tamil text-lg font-bold text-[#3E0A16]">மொய் கணிப்பான் — {calcTarget.personName}</h3>
-                  <button onClick={() => setCalcTarget(null)}><Icons.X className="w-5 h-5" /></button>
-                </div>
-                <div className="text-xs text-[#6B504A]">அவர்கள் தந்தது: <strong className="text-[#0F5149]">{formatRs(calcTarget.amount)}</strong></div>
-                <div className="flex flex-wrap gap-2">
+          <BottomSheet open={Boolean(calcTarget)} onClose={() => setCalcTarget(null)} title={calcTarget ? `மொய் கணிப்பான் — ${calcTarget.personName}` : ''}>
+            {calcTarget && (
+              <div className="space-y-4">
+                <div className="text-xs text-[#6B504A]">அவர்கள் தந்தது: <strong className="text-[#0F5149] text-sm">{formatRs(calcTarget.amount)}</strong></div>
+                <div className="grid grid-cols-4 gap-2">
                   {[1000, 2000, 3000, 5000].map((v) => (
-                    <button key={v} onClick={() => setCalcExtra(v)} className={`px-3 py-1.5 rounded-xl text-xs font-bold ${calcExtra === v ? 'bg-[#3E0A16] text-[#F5DC93]' : 'bg-[#FAF6EE] text-[#5B1022] border border-[#D4AF37]/35'}`}>+Rs. {v}</button>
+                    <button key={v} onClick={() => setCalcExtra(v)} className={`tap-scale py-2.5 rounded-2xl text-xs font-bold ${calcExtra === v ? 'bg-[#3E0A16] text-[#F5DC93] shadow' : 'bg-[#FAF6EE] text-[#5B1022] border border-[#D4AF37]/35'}`}>+{v}</button>
                   ))}
                 </div>
-                <div className="p-3.5 rounded-xl bg-[#FDF4DC] border border-[#D4AF37] flex justify-between items-center">
+                <div className="p-4 rounded-2xl bg-[#FDF4DC] border border-[#D4AF37] flex justify-between items-center">
                   <span className="text-xs font-bold text-[#3E0A16]">பரிந்துரைக்கப்படும் மொய்:</span>
-                  <span className="font-serif-tamil text-xl font-extrabold text-[#0F5149]">{formatRs((Number(calcTarget.amount) || 0) + calcExtra)}</span>
+                  <span className="font-serif-tamil text-2xl font-extrabold text-[#0F5149]">{formatRs((Number(calcTarget.amount) || 0) + calcExtra)}</span>
                 </div>
                 <button
                   onClick={() => {
-                    setMoiRecords((p) => [{ id: `moi_${Date.now()}`, eventTitle: `${calcTarget.personName} வீட்டு விசேஷம்`, eventType: MOI_EVENT_TYPES[1], personName: calcTarget.personName, type: 'given', amount: (Number(calcTarget.amount) || 0) + calcExtra, date: new Date().toISOString().split('T')[0], notes: 'திருப்பிச் செலுத்திய மொய்' }, ...p]);
+                    setMoiRecords((p) => [{ id: `moi_${Date.now()}`, eventTitle: `${calcTarget.personName} வீட்டு விசேஷம்`, personName: calcTarget.personName, type: 'given', amount: (Number(calcTarget.amount) || 0) + calcExtra, date: todayIso(), notes: 'திருப்பிச் செலுத்திய மொய்' }, ...p]);
                     showToast('திருப்பிச் செலுத்திய மொய் பதிவு செய்யப்பட்டது!');
                     setCalcTarget(null);
                   }}
-                  className="w-full py-2.5 rounded-xl bg-[#3E0A16] text-[#F5DC93] text-xs font-bold"
+                  className="tap-scale w-full py-3.5 rounded-2xl bg-[#3E0A16] text-[#F5DC93] text-sm font-extrabold"
                 >
                   கொடுத்த மொய்யாகப் பதிவு செய்
                 </button>
               </div>
-            </div>
-          )}
+            )}
+          </BottomSheet>
 
-          {showModal && (
-            <div className="fixed inset-0 bg-[#2A0810]/60 z-50 flex items-center justify-center p-4">
-              <div className="bg-[#FFFDF9] animate-pop rounded-2xl max-w-md w-full p-6 border border-[#D4AF37]/45">
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className="font-serif-tamil text-lg font-bold text-[#3E0A16]">புதிய மொய் பதிவு</h3>
-                  <button onClick={() => setShowModal(false)}><Icons.X className="w-5 h-5" /></button>
-                </div>
-                <form onSubmit={handleSave} className="space-y-3">
-                  <div className="grid grid-cols-2 gap-2">
-                    <button type="button" onClick={() => setForm({ ...form, type: 'received' })} className={`py-2 rounded-xl text-xs font-bold border ${form.type === 'received' ? 'bg-[#0F5149]/15 border-[#0F5149] text-[#0F5149]' : 'bg-[#FAF6EE]'}`}>அவர்கள் தந்தது</button>
-                    <button type="button" onClick={() => setForm({ ...form, type: 'given' })} className={`py-2 rounded-xl text-xs font-bold border ${form.type === 'given' ? 'bg-[#9E1B32]/15 border-[#9E1B32] text-[#9E1B32]' : 'bg-[#FAF6EE]'}`}>நாம் கொடுத்தது</button>
-                  </div>
-                  <input type="text" required placeholder="நிகழ்வின் பெயர் *" value={form.eventTitle} onChange={(e) => setForm({ ...form, eventTitle: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  <input type="text" required placeholder="நபர் / குடும்பப் பெயர் *" value={form.personName} onChange={(e) => setForm({ ...form, personName: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  <div className="grid grid-cols-2 gap-2">
-                    <input type="number" required placeholder="தொகை (Rs.) *" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm font-bold" />
-                    <input type="date" required value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  </div>
-                  <input type="text" placeholder="குறிப்பு" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  <div className="flex justify-end gap-2 pt-2">
-                    <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 text-sm">ரத்து</button>
-                    <button type="submit" className="px-5 py-2 rounded-xl text-sm font-bold bg-[#3E0A16] text-[#F5DC93]">சேமி</button>
-                  </div>
-                </form>
+          <BottomSheet open={showSheet} onClose={() => setShowSheet(false)} title="புதிய மொய் பதிவு">
+            <form onSubmit={handleSave} className="space-y-3.5">
+              <div className="grid grid-cols-2 gap-2.5">
+                <button type="button" onClick={() => setForm({ ...form, type: 'received' })} className={`tap-scale py-3 rounded-2xl text-xs font-extrabold border-2 ${form.type === 'received' ? 'bg-[#0F5149]/15 border-[#0F5149] text-[#0F5149]' : 'bg-[#FAF6EE] border-transparent text-[#6B504A]'}`}>📥 அவர்கள் தந்தது</button>
+                <button type="button" onClick={() => setForm({ ...form, type: 'given' })} className={`tap-scale py-3 rounded-2xl text-xs font-extrabold border-2 ${form.type === 'given' ? 'bg-[#9E1B32]/15 border-[#9E1B32] text-[#9E1B32]' : 'bg-[#FAF6EE] border-transparent text-[#6B504A]'}`}>📤 நாம் கொடுத்தது</button>
               </div>
-            </div>
-          )}
+              <input type="text" required placeholder="நிகழ்வின் பெயர் *" value={form.eventTitle} onChange={(e) => setForm({ ...form, eventTitle: e.target.value })} className="modern-input" />
+              <input type="text" required placeholder="நபர் / குடும்பப் பெயர் *" value={form.personName} onChange={(e) => setForm({ ...form, personName: e.target.value })} className="modern-input" />
+              <div className="grid grid-cols-2 gap-2.5">
+                <input type="number" required placeholder="தொகை (Rs.) *" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className="modern-input font-bold" />
+                <input type="date" required value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className="modern-input" />
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {[1000, 2000, 5000, 10000].map((amt) => (
+                  <button type="button" key={amt} onClick={() => setForm({ ...form, amount: String(amt) })} className="px-3 py-1 rounded-full bg-[#FDF4DC] text-[#3E0A16] border border-[#D4AF37]/50 text-xs font-bold">Rs. {amt.toLocaleString()}</button>
+                ))}
+              </div>
+              <input type="text" placeholder="குறிப்பு (விருப்பம்)" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="modern-input" />
+              <button type="submit" className="tap-scale w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#3E0A16] to-[#5B1022] text-[#F5DC93] text-sm font-extrabold shadow-lg">✓ மொய் பதிவைச் சேமி</button>
+            </form>
+          </BottomSheet>
         </div>
       );
     }
 
     // =========================================================================
-    // MODULE 4: கடன் & வட்டி மேலாண்மை (NIC OPTIONAL + EDIT + WHATSAPP REMINDER)
+    // MODULE 4: கடன் & வட்டி மேலாண்மை (NIC OPTIONAL + BOTTOM SHEET)
     // =========================================================================
     function LendingModule({ loans, setLoans, showToast, setConfirmDialog }) {
-      const [showModal, setShowModal] = useState(false);
+      const [showSheet, setShowSheet] = useState(false);
       const [editingLoan, setEditingLoan] = useState(null);
       const [deedPreview, setDeedPreview] = useState(null);
       const [form, setForm] = useState({
         borrowerName: '', nic: '', phone: '', address: '', deedNumber: '', lawyerName: '',
-        deedCopy: null, principal: '', startDate: new Date().toISOString().split('T')[0],
-        durationMonths: '12', monthlyInterestRate: '3', annualInterestRate: '36',
+        deedCopy: null, principal: '', startDate: todayIso(), durationMonths: '12', monthlyInterestRate: '3', annualInterestRate: '36',
       });
 
       const openAddLoan = () => {
         setEditingLoan(null);
-        setForm({
-          borrowerName: '', nic: '', phone: '', address: '', deedNumber: '', lawyerName: '',
-          deedCopy: null, principal: '', startDate: new Date().toISOString().split('T')[0],
-          durationMonths: '12', monthlyInterestRate: '3', annualInterestRate: '36',
-        });
-        setShowModal(true);
+        setForm({ borrowerName: '', nic: '', phone: '', address: '', deedNumber: '', lawyerName: '', deedCopy: null, principal: '', startDate: todayIso(), durationMonths: '12', monthlyInterestRate: '3', annualInterestRate: '36' });
+        setShowSheet(true);
       };
 
       const openEditLoan = (loan) => {
         setEditingLoan(loan);
         setForm({
-          borrowerName: loan.borrowerName || '',
-          nic: loan.nic || '',
-          phone: loan.phone || '',
-          address: loan.address || '',
-          deedNumber: loan.deedNumber || '',
-          lawyerName: loan.lawyerName || '',
-          deedCopy: loan.deedCopy || null,
-          principal: String(loan.principal || ''),
-          startDate: loan.startDate || new Date().toISOString().split('T')[0],
-          durationMonths: String(loan.durationMonths || 12),
-          monthlyInterestRate: String(loan.monthlyInterestRate ?? ''),
-          annualInterestRate: String(loan.annualInterestRate ?? ''),
+          borrowerName: loan.borrowerName || '', nic: loan.nic || '', phone: loan.phone || '', address: loan.address || '',
+          deedNumber: loan.deedNumber || '', lawyerName: loan.lawyerName || '', deedCopy: loan.deedCopy || null,
+          principal: String(loan.principal || ''), startDate: loan.startDate || todayIso(),
+          durationMonths: String(loan.durationMonths || 12), monthlyInterestRate: String(loan.monthlyInterestRate ?? ''), annualInterestRate: String(loan.annualInterestRate ?? ''),
         });
-        setShowModal(true);
+        setShowSheet(true);
       };
 
       const handleDeedUpload = async (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
-        try {
-          const data = await readFileAsDataUrl(file);
-          setForm((p) => ({ ...p, deedCopy: data }));
-          showToast('உறுதிப் பிரதி இணைக்கப்பட்டது.');
-        } catch (err) {
-          showToast(err.message, 'error');
-        }
+        try { const data = await readFileAsDataUrl(file); setForm((p) => ({ ...p, deedCopy: data })); showToast('உறுதிப் பிரதி இணைக்கப்பட்டது.'); }
+        catch (err) { showToast(err.message, 'error'); }
       };
 
       const handleSave = (e) => {
         e.preventDefault();
         if (!form.borrowerName.trim() || !form.principal) return;
-        const payload = {
-          ...form,
-          nic: (form.nic || '').trim(),
-          principal: Number(form.principal) || 0,
-          durationMonths: Math.max(1, parseInt(form.durationMonths, 10) || 12),
-          monthlyInterestRate: parseFloat(form.monthlyInterestRate) || 0,
-          annualInterestRate: parseFloat(form.annualInterestRate) || 0,
-        };
-        if (editingLoan) {
-          setLoans((prev) => prev.map((l) => (l.id === editingLoan.id ? { ...l, ...payload } : l)));
-          showToast('கடன் விவரம் புதுப்பிக்கப்பட்டது.');
-        } else {
-          setLoans((prev) => [{ id: `loan_${Date.now()}`, ...payload, status: 'active', payments: {} }, ...prev]);
-          showToast('புதிய கடன் பதிவு உருவாக்கப்பட்டது.');
-        }
-        setShowModal(false);
+        vibrate(12);
+        const payload = { ...form, nic: (form.nic || '').trim(), principal: Number(form.principal) || 0, durationMonths: Math.max(1, parseInt(form.durationMonths, 10) || 12), monthlyInterestRate: parseFloat(form.monthlyInterestRate) || 0, annualInterestRate: parseFloat(form.annualInterestRate) || 0 };
+        if (editingLoan) { setLoans((p) => p.map((l) => (l.id === editingLoan.id ? { ...l, ...payload } : l))); showToast('கடன் விவரம் புதுப்பிக்கப்பட்டது.'); }
+        else { setLoans((p) => [{ id: `loan_${Date.now()}`, ...payload, status: 'active', payments: {} }, ...p]); showToast('புதிய கடன் பதிவு உருவாக்கப்பட்டது.'); }
+        setShowSheet(false);
       };
 
       const handleToggleMonth = (loanId, item) => {
         vibrate(10);
-        setLoans((prev) =>
-          prev.map((l) => {
-            if (l.id !== loanId) return l;
-            const next = { ...(l.payments || {}) };
-            if (item.isPaid) delete next[item.key];
-            else next[item.key] = { paid: true, paidDate: new Date().toISOString().split('T')[0] };
-            return { ...l, payments: next };
-          })
-        );
+        setLoans((prev) => prev.map((l) => {
+          if (l.id !== loanId) return l;
+          const next = { ...(l.payments || {}) };
+          if (item.isPaid) delete next[item.key]; else next[item.key] = { paid: true, paidDate: todayIso() };
+          return { ...l, payments: next };
+        }));
       };
 
       const sendInterestReminder = (loan, monthlyAmt) => {
         let ph = (loan.phone || '').replace(/\D/g, '');
         if (ph.startsWith('0') && ph.length === 10) ph = `94${ph.slice(1)}`;
-        const msg = encodeURIComponent(
-          `வணக்கம் ${loan.borrowerName}, உங்கள் கடன் (${formatRs(loan.principal)}) தொடர்பான மாதாந்த வட்டி (${formatRs(monthlyAmt)}) நினைவூட்டல். நன்றி 🙏`
-        );
+        const msg = encodeURIComponent(`வணக்கம் ${loan.borrowerName}, உங்கள் கடன் (${formatRs(loan.principal)}) தொடர்பான மாதாந்த வட்டி (${formatRs(monthlyAmt)}) நினைவூட்டல். நன்றி 🙏`);
         window.open(ph ? `https://wa.me/${ph}?text=${msg}` : `https://wa.me/?text=${msg}`, '_blank');
       };
 
-      const liveMonthlyInterest = Math.round(
-        ((Number(form.principal) || 0) * (parseFloat(form.monthlyInterestRate) || 0)) / 100
-      );
+      const liveMonthlyInterest = Math.round(((Number(form.principal) || 0) * (parseFloat(form.monthlyInterestRate) || 0)) / 100);
 
       return (
         <div className="space-y-5 animate-view">
@@ -1027,15 +1046,13 @@
               <h2 className="font-serif-tamil text-2xl font-bold text-[#3E0A16]">கடன் &amp; வட்டி மேலாண்மை</h2>
               <p className="text-xs text-[#7A5E57]">ஆரம்ப முதல், மாதாந்த வட்டிப் பதிவு &amp; வழக்கறிஞர் உறுதிப் பிரதி (NIC கட்டாயமில்லை)</p>
             </div>
-            <button onClick={openAddLoan} className="tap-scale inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#3E0A16] to-[#5B1022] text-[#F5DC93] text-xs font-bold shadow self-start">
+            <button onClick={openAddLoan} className="tap-scale inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#3E0A16] to-[#5B1022] text-[#F5DC93] text-xs font-bold shadow self-start">
               <Icons.Plus className="w-4 h-4" /> புதிய கடன் பதிவு
             </button>
           </div>
 
           {loans.length === 0 ? (
-            <div className="glass-card rounded-2xl p-10 text-center border border-dashed border-[#D4AF37]/50">
-              <p className="text-sm text-[#5B1022]">கடன் பதிவுகள் எதுவும் இல்லை. "புதிய கடன் பதிவு" மூலம் சேர்க்கவும்.</p>
-            </div>
+            <div className="glass-card rounded-2xl p-10 text-center border border-dashed border-[#D4AF37]/50 text-sm text-[#5B1022]">கடன் பதிவுகள் எதுவும் இல்லை.</div>
           ) : (
             <div className="space-y-4">
               {loans.map((loan) => {
@@ -1048,34 +1065,26 @@
                         <div className="flex flex-wrap items-center gap-2">
                           <h3 className="font-serif-tamil text-lg font-bold text-[#3E0A16]">{loan.borrowerName}</h3>
                           {loan.nic && <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FAF6EE] border border-[#D4AF37]/40 text-[#5B1022] font-semibold">ID: {loan.nic}</span>}
-                          <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${loan.status === 'settled' ? 'bg-slate-200 text-slate-700' : 'bg-[#0F5149]/15 text-[#0F5149]'}`}>
-                            {loan.status === 'settled' ? 'முடிவடைந்தது' : 'செயலில்'}
-                          </span>
+                          <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${loan.status === 'settled' ? 'bg-slate-200 text-slate-700' : 'bg-[#0F5149]/15 text-[#0F5149]'}`}>{loan.status === 'settled' ? 'முடிவடைந்தது' : 'செயலில்'}</span>
                         </div>
                         <p className="text-xs text-[#6B504A] mt-0.5">{[loan.phone, loan.address, loan.deedNumber ? `உறுதி: ${loan.deedNumber}` : ''].filter(Boolean).join(' · ') || 'தொடர்பு விவரம் இல்லை'}</p>
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <button onClick={() => sendInterestReminder(loan, monthlyAmt)} className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#0F5149] text-white text-[11px] font-bold">
-                          <Icons.MessageCircle className="w-3.5 h-3.5" /> நினைவூட்டல்
-                        </button>
-                        {loan.deedCopy && (
-                          <button onClick={() => setDeedPreview(loan.deedCopy)} className="px-2.5 py-1.5 rounded-xl bg-[#FDF4DC] text-[#3E0A16] border border-[#D4AF37] text-[11px] font-bold">உறுதிப் பிரதி</button>
-                        )}
-                        <button onClick={() => openEditLoan(loan)} className="p-1.5 rounded-lg bg-[#FAF6EE] text-[#5B1022]" title="திருத்து"><Icons.Edit className="w-4 h-4" /></button>
-                        <button onClick={() => setLoans((p) => p.map((x) => (x.id === loan.id ? { ...x, status: x.status === 'settled' ? 'active' : 'settled' } : x)))} className="px-2.5 py-1.5 rounded-xl bg-[#FAF6EE] text-[#5B1022] border border-[#D4AF37]/35 text-[11px] font-bold">
-                          {loan.status === 'settled' ? 'மீண்டும் திற' : 'முடி'}
-                        </button>
+                        <button onClick={() => sendInterestReminder(loan, monthlyAmt)} className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#0F5149] text-white text-[11px] font-bold"><Icons.MessageCircle className="w-3.5 h-3.5" /> நினைவூட்டல்</button>
+                        {loan.deedCopy && <button onClick={() => setDeedPreview(loan.deedCopy)} className="px-2.5 py-1.5 rounded-xl bg-[#FDF4DC] text-[#3E0A16] border border-[#D4AF37] text-[11px] font-bold">உறுதிப் பிரதி</button>}
+                        <button onClick={() => openEditLoan(loan)} className="p-1.5 rounded-lg bg-[#FAF6EE] text-[#5B1022]"><Icons.Edit className="w-4 h-4" /></button>
+                        <button onClick={() => setLoans((p) => p.map((x) => (x.id === loan.id ? { ...x, status: x.status === 'settled' ? 'active' : 'settled' } : x)))} className="px-2.5 py-1.5 rounded-xl bg-[#FAF6EE] text-[#5B1022] border border-[#D4AF37]/35 text-[11px] font-bold">{loan.status === 'settled' ? 'மீண்டும் திற' : 'முடி'}</button>
                         <button onClick={() => setConfirmDialog({ title: 'கடன் பதிவை நீக்கவா?', message: `"${loan.borrowerName}" கடன் பதிவை நீக்கவா?`, onConfirm: () => { setLoans((p) => p.filter((x) => x.id !== loan.id)); setConfirmDialog(null); } })} className="p-1.5 text-[#9E1B32]"><Icons.Trash className="w-4 h-4" /></button>
                       </div>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-                      <div className="bg-[#FAF6EE] p-3 rounded-xl"><div className="text-[#7A5E57]">ஆரம்ப முதல்</div><div className="text-base font-bold text-[#3E0A16]">{formatRs(loan.principal)}</div></div>
-                      <div className="bg-[#FAF6EE] p-3 rounded-xl"><div className="text-[#7A5E57]">வட்டி வீதம்</div><div className="text-sm font-bold text-[#5B1022]">{loan.monthlyInterestRate}% / மாதம்</div></div>
-                      <div className="bg-[#0F5149]/10 p-3 rounded-xl"><div className="text-[#0F5149]">மாதாந்த வட்டி</div><div className="text-base font-bold text-[#0F5149]">{formatRs(monthlyAmt)}</div></div>
+                      <div className="bg-[#FAF6EE] p-3 rounded-2xl"><div className="text-[#7A5E57]">ஆரம்ப முதல்</div><div className="text-base font-bold text-[#3E0A16]">{formatRs(loan.principal)}</div></div>
+                      <div className="bg-[#FAF6EE] p-3 rounded-2xl"><div className="text-[#7A5E57]">வட்டி வீதம்</div><div className="text-sm font-bold text-[#5B1022]">{loan.monthlyInterestRate}% / மாதம்</div></div>
+                      <div className="bg-[#0F5149]/10 p-3 rounded-2xl"><div className="text-[#0F5149]">மாதாந்த வட்டி</div><div className="text-base font-bold text-[#0F5149]">{formatRs(monthlyAmt)}</div></div>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2">
                       {schedule.map((it) => (
-                        <button key={it.key} onClick={() => handleToggleMonth(loan.id, it)} className={`tap-scale p-2 rounded-xl border text-left text-[11px] ${it.isPaid ? 'bg-[#0F5149] text-white border-[#D4AF37]' : it.status === 'overdue' ? 'bg-[#9E1B32]/10 text-[#9E1B32] border-[#9E1B32]/40' : 'bg-[#FAF6EE] text-[#5B1022] border-[#D4AF37]/35'}`}>
+                        <button key={it.key} onClick={() => handleToggleMonth(loan.id, it)} className={`tap-scale p-2.5 rounded-2xl border text-left text-[11px] ${it.isPaid ? 'bg-[#0F5149] text-white border-[#D4AF37]' : it.status === 'overdue' ? 'bg-[#9E1B32]/10 text-[#9E1B32] border-[#9E1B32]/40' : 'bg-[#FAF6EE] text-[#5B1022] border-[#D4AF37]/35'}`}>
                           <div className="font-bold">மாதம் {it.monthIndex}</div>
                           <div className="text-[10px] opacity-80">{it.shortLabel}</div>
                           <div className="text-[10px] font-semibold mt-0.5">{it.isPaid ? '✓ பெற்றது' : it.status === 'overdue' ? 'தாமதம்' : 'நிலுவை'}</div>
@@ -1088,81 +1097,56 @@
             </div>
           )}
 
-          {deedPreview && (
-            <div className="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
-              <div className="bg-[#FFFDF9] rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
-                <div className="px-4 py-3 bg-[#3E0A16] text-[#F5DC93] flex justify-between items-center">
-                  <span className="text-sm font-bold">{deedPreview.name}</span>
-                  <button onClick={() => setDeedPreview(null)}><Icons.X className="w-5 h-5" /></button>
-                </div>
-                <div className="p-4 overflow-auto flex justify-center bg-[#FAF6EE]">
-                  {deedPreview.type === 'pdf' ? <iframe src={deedPreview.dataUrl} className="w-full h-[70vh] bg-white" /> : <img src={deedPreview.dataUrl} alt="Deed" className="max-h-[75vh] rounded-xl" />}
-                </div>
-              </div>
-            </div>
-          )}
+          <BottomSheet open={Boolean(deedPreview)} onClose={() => setDeedPreview(null)} title={deedPreview?.name || 'உறுதிப் பிரதி'}>
+            {deedPreview && (deedPreview.type === 'pdf' ? <iframe src={deedPreview.dataUrl} className="w-full h-[65vh] rounded-xl bg-white" /> : <img src={deedPreview.dataUrl} alt="Deed" className="w-full rounded-xl" />)}
+          </BottomSheet>
 
-          {showModal && (
-            <div className="fixed inset-0 bg-[#2A0810]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-              <div className="bg-[#FFFDF9] animate-pop rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-[#D4AF37]/45 max-h-[92vh] overflow-y-auto">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-serif-tamil text-lg font-bold text-[#3E0A16]">{editingLoan ? 'கடன் விவரத்தைத் திருத்து' : 'புதிய கடன் பதிவு'}</h3>
-                  <button onClick={() => setShowModal(false)}><Icons.X className="w-5 h-5 text-[#5B1022]" /></button>
-                </div>
-                <form onSubmit={handleSave} className="space-y-3">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <input type="text" required placeholder="பெயர் *" value={form.borrowerName} onChange={(e) => setForm({ ...form, borrowerName: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                    <input type="text" placeholder="NIC / பாஸ்போர்ட் எண் (விருப்பம்)" value={form.nic} onChange={(e) => setForm({ ...form, nic: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                    <input type="text" placeholder="தொலைபேசி / WhatsApp (விருப்பம்)" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                    <input type="text" placeholder="முகவரி / நாடு (விருப்பம்)" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <input type="number" required placeholder="ஆரம்ப முதல் (Rs.) *" value={form.principal} onChange={(e) => setForm({ ...form, principal: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm font-bold" />
-                    <input type="date" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                    <input type="number" min="1" placeholder="மாதங்கள் (12)" value={form.durationMonths} onChange={(e) => setForm({ ...form, durationMonths: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  </div>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <input type="number" step="0.1" placeholder="மாதாந்த வட்டி %" value={form.monthlyInterestRate} onChange={(e) => { const n = parseFloat(e.target.value); setForm({ ...form, monthlyInterestRate: e.target.value, annualInterestRate: isNaN(n) ? '' : String((n * 12).toFixed(1)) }); }} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                    <input type="number" step="0.1" placeholder="வருடாந்த வட்டி %" value={form.annualInterestRate} onChange={(e) => { const n = parseFloat(e.target.value); setForm({ ...form, annualInterestRate: e.target.value, monthlyInterestRate: isNaN(n) ? '' : String((n / 12).toFixed(2)) }); }} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  </div>
-                  <div className="bg-[#FDF4DC] border border-[#D4AF37]/60 rounded-xl p-2.5 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[#3E0A16]">மாதாந்த வட்டித் தொகை:</span>
-                    <strong className="text-base text-[#0F5149]">{formatRs(liveMonthlyInterest)}</strong>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <input type="text" placeholder="உறுதி எண் (விருப்பம்)" value={form.deedNumber} onChange={(e) => setForm({ ...form, deedNumber: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                    <input type="text" placeholder="வழக்கறிஞர் பெயர் (விருப்பம்)" value={form.lawyerName} onChange={(e) => setForm({ ...form, lawyerName: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  </div>
-                  <label className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl border-2 border-dashed border-[#D4AF37]/60 bg-[#FAF6EE] cursor-pointer text-xs font-semibold text-[#5B1022]">
-                    <Icons.Upload className="w-4 h-4 text-[#B87314]" />
-                    {form.deedCopy ? form.deedCopy.name : 'உறுதிப் பிரதி பதிவேற்று (விருப்பம் - Image / PDF)'}
-                    <input type="file" accept="image/*,application/pdf" onChange={handleDeedUpload} className="hidden" />
-                  </label>
-                  <div className="flex justify-end gap-2 pt-2">
-                    <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 text-sm text-[#5B1022]">ரத்து</button>
-                    <button type="submit" className="px-5 py-2 rounded-xl text-sm font-bold bg-[#3E0A16] text-[#F5DC93]">சேமி</button>
-                  </div>
-                </form>
+          <BottomSheet open={showSheet} onClose={() => setShowSheet(false)} title={editingLoan ? 'கடன் விவரத்தைத் திருத்து' : 'புதிய கடன் பதிவு'} subtitle="பெயர் மற்றும் ஆரம்ப முதல் மட்டும் கட்டாயம்">
+            <form onSubmit={handleSave} className="space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" required placeholder="பெயர் *" value={form.borrowerName} onChange={(e) => setForm({ ...form, borrowerName: e.target.value })} className="modern-input" />
+                <input type="text" placeholder="NIC / பாஸ்போர்ட் (விருப்பம்)" value={form.nic} onChange={(e) => setForm({ ...form, nic: e.target.value })} className="modern-input" />
+                <input type="text" placeholder="தொலைபேசி / WhatsApp (விருப்பம்)" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="modern-input" />
+                <input type="text" placeholder="முகவரி / நாடு (விருப்பம்)" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} className="modern-input" />
               </div>
-            </div>
-          )}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input type="number" required placeholder="ஆரம்ப முதல் (Rs.) *" value={form.principal} onChange={(e) => setForm({ ...form, principal: e.target.value })} className="modern-input font-bold" />
+                <input type="date" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} className="modern-input" />
+                <input type="number" min="1" placeholder="மாதங்கள் (12)" value={form.durationMonths} onChange={(e) => setForm({ ...form, durationMonths: e.target.value })} className="modern-input" />
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <input type="number" step="0.1" placeholder="மாதாந்த வட்டி %" value={form.monthlyInterestRate} onChange={(e) => { const n = parseFloat(e.target.value); setForm({ ...form, monthlyInterestRate: e.target.value, annualInterestRate: isNaN(n) ? '' : String((n * 12).toFixed(1)) }); }} className="modern-input" />
+                <input type="number" step="0.1" placeholder="வருடாந்த வட்டி %" value={form.annualInterestRate} onChange={(e) => { const n = parseFloat(e.target.value); setForm({ ...form, annualInterestRate: e.target.value, monthlyInterestRate: isNaN(n) ? '' : String((n / 12).toFixed(2)) }); }} className="modern-input" />
+              </div>
+              <div className="bg-[#FDF4DC] border border-[#D4AF37]/60 rounded-2xl p-3 flex items-center justify-between text-xs">
+                <span className="font-semibold text-[#3E0A16]">மாதாந்த வட்டித் தொகை:</span>
+                <strong className="text-base text-[#0F5149]">{formatRs(liveMonthlyInterest)}</strong>
+              </div>
+              <label className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-2xl border-2 border-dashed border-[#D4AF37]/60 bg-[#FAF6EE] cursor-pointer text-xs font-bold text-[#5B1022]">
+                <Icons.Upload className="w-4 h-4 text-[#B87314]" />
+                {form.deedCopy ? form.deedCopy.name : 'உறுதிப் பிரதி பதிவேற்று (விருப்பம் - Image / PDF)'}
+                <input type="file" accept="image/*,application/pdf" onChange={handleDeedUpload} className="hidden" />
+              </label>
+              <button type="submit" className="tap-scale w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#3E0A16] to-[#5B1022] text-[#F5DC93] text-sm font-extrabold shadow-lg">✓ கடன் பதிவைச் சேமி</button>
+            </form>
+          </BottomSheet>
         </div>
       );
     }
 
     // =========================================================================
-    // MODULE 5: மாதாந்த பட்ஜெட் (DONUT + 6-MONTH TREND + CEB METER + CSV + A4)
+    // MODULE 5: மாதாந்த பட்ஜெட் (ZERO NATIVE SELECT + MODERN PICKERS)
     // =========================================================================
     function MonthlyBudgetModule({ budgetData, setBudgetData, showToast, setConfirmDialog }) {
       const [selectedMonth, setSelectedMonth] = useState(() => getMonthKey(new Date()));
       const [categoryFilter, setCategoryFilter] = useState('all');
-      const [showIncomeModal, setShowIncomeModal] = useState(false);
+      const [showIncomeSheet, setShowIncomeSheet] = useState(false);
 
       const [expForm, setExpForm] = useState({
-        date: new Date().toISOString().split('T')[0], categoryId: 'utilities', subItem: 'மின்சாரம் (CEB)',
-        amount: '', paymentMode: PAYMENT_MODES[0], prevReading: '', currReading: '', meterReading: '', notes: '',
+        date: todayIso(), categoryId: 'utilities', subItem: 'மின்சாரம் (CEB)',
+        amount: '', paymentMode: PAYMENT_MODES[0].id, prevReading: '', currReading: '', meterReading: '', notes: '',
       });
-      const [incForm, setIncForm] = useState({ date: new Date().toISOString().split('T')[0], source: INCOME_SOURCES[0], amount: '', notes: '' });
+      const [incForm, setIncForm] = useState({ date: todayIso(), source: INCOME_SOURCES[0].id, amount: '', notes: '' });
 
       const monthIncomes = useMemo(() => (budgetData.incomes || []).filter((i) => i.monthKey === selectedMonth), [budgetData.incomes, selectedMonth]);
       const monthExpenses = useMemo(() => (budgetData.expenses || []).filter((e) => e.monthKey === selectedMonth), [budgetData.expenses, selectedMonth]);
@@ -1185,8 +1169,7 @@
           const [, m] = mk.split('-').map(Number);
           months.push({ mk, label: TAMIL_MONTHS[m - 1].slice(0, 3), inc, exp });
         }
-        const maxVal = Math.max(10000, ...months.map((m) => Math.max(m.inc, m.exp)));
-        return { months, maxVal };
+        return { months, maxVal: Math.max(10000, ...months.map((m) => Math.max(m.inc, m.exp))) };
       }, [budgetData, selectedMonth]);
 
       const donutSegments = useMemo(() => {
@@ -1229,13 +1212,14 @@
       const handleSaveIncome = (e) => {
         e.preventDefault();
         if (!incForm.amount) return;
+        vibrate(12);
         const mKey = incForm.date ? incForm.date.slice(0, 7) : selectedMonth;
         setBudgetData((prev) => ({
           ...prev,
           incomes: [{ id: `inc_${Date.now()}`, ...incForm, monthKey: mKey, amount: Number(incForm.amount) || 0 }, ...(prev.incomes || [])],
         }));
         showToast('வருமானம் சேர்க்கப்பட்டது.');
-        setShowIncomeModal(false);
+        setShowIncomeSheet(false);
         setIncForm((p) => ({ ...p, amount: '', notes: '' }));
       };
 
@@ -1250,17 +1234,13 @@
                 <p className="text-xs text-[#7A5E57]">Sri Lanka Edition — வரவு-செலவு, வரைபடங்கள் &amp; மீட்டர் கணிப்பான்</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center bg-[#FFFDF9] border border-[#D4AF37]/45 rounded-xl p-1">
+                <div className="inline-flex items-center bg-[#FFFDF9] border border-[#D4AF37]/45 rounded-2xl p-1">
                   <button onClick={() => setSelectedMonth((m) => shiftMonthKey(m, -1))} className="p-1.5 text-[#5B1022]"><Icons.ChevronLeft className="w-4 h-4" /></button>
                   <span className="px-2.5 text-xs font-bold text-[#3E0A16]">{formatMonthKeyTamil(selectedMonth)}</span>
                   <button onClick={() => setSelectedMonth((m) => shiftMonthKey(m, 1))} className="p-1.5 text-[#5B1022]"><Icons.ChevronRight className="w-4 h-4" /></button>
                 </div>
-                <button onClick={() => exportCsvFile(`kudumba-pezhai-budget-${selectedMonth}.csv`, ['திகதி', 'வகை', 'விவரம்', 'தொகை (Rs.)', 'கொடுப்பனவு', 'வாசிப்பு', 'குறிப்பு'], monthExpenses.map((e) => [e.date, BUDGET_CATEGORIES.find((c) => c.id === e.categoryId)?.label || '', e.subItem, e.amount, e.paymentMode, e.meterReading || '', e.notes || '']))} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0F5149] text-[#FAF6EE] text-xs font-bold">
-                  <Icons.Download className="w-4 h-4" /> Excel (CSV)
-                </button>
-                <button onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#3E0A16] text-[#F5DC93] text-xs font-bold">
-                  <Icons.Printer className="w-4 h-4" /> அச்சிடு (A4)
-                </button>
+                <button onClick={() => exportCsvFile(`kudumba-pezhai-budget-${selectedMonth}.csv`, ['திகதி', 'வகை', 'விவரம்', 'தொகை (Rs.)', 'கொடுப்பனவு', 'வாசிப்பு', 'குறிப்பு'], monthExpenses.map((e) => [e.date, BUDGET_CATEGORIES.find((c) => c.id === e.categoryId)?.label || '', e.subItem, e.amount, e.paymentMode, e.meterReading || '', e.notes || '']))} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-[#0F5149] text-[#FAF6EE] text-xs font-bold"><Icons.Download className="w-4 h-4" /> Excel</button>
+                <button onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-[#3E0A16] text-[#F5DC93] text-xs font-bold"><Icons.Printer className="w-4 h-4" /> A4</button>
               </div>
             </div>
 
@@ -1268,7 +1248,7 @@
               <div className="glass-card p-4 rounded-2xl border border-[#D4AF37]/35">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-[#0F5149]">மொத்த வருமானம்</span>
-                  <button onClick={() => setShowIncomeModal(true)} className="px-2.5 py-0.5 rounded-lg bg-[#0F5149]/15 text-[#0F5149] text-[11px] font-bold">+ சேர்</button>
+                  <button onClick={() => { vibrate(8); setShowIncomeSheet(true); }} className="px-2.5 py-1 rounded-xl bg-[#0F5149]/15 text-[#0F5149] text-[11px] font-bold">+ சேர்</button>
                 </div>
                 <div className="font-serif-tamil text-2xl font-bold text-[#0F5149] mt-1">{formatRs(totalIncome)}</div>
               </div>
@@ -1299,7 +1279,7 @@
                 <div className="flex-1 w-full space-y-1.5">
                   <h3 className="text-xs font-bold text-[#3E0A16] mb-2">வகை வாரியான செலவுப் பகிர்வு (%)</h3>
                   {donutSegments.length === 0 ? <p className="text-xs text-[#7A5E57]">செலவுப் பதிவுகள் இல்லை.</p> : donutSegments.map((s) => (
-                    <div key={s.id} className="flex items-center justify-between text-xs p-1.5 rounded-lg bg-[#FAF6EE]">
+                    <div key={s.id} className="flex items-center justify-between text-xs p-1.5 rounded-xl bg-[#FAF6EE]">
                       <span className="flex items-center gap-2 truncate"><span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: s.color }} /><span className="truncate font-semibold">{s.emoji} {s.label}</span></span>
                       <span className="font-bold text-[#5B1022] ml-2">{s.pct}%</span>
                     </div>
@@ -1319,8 +1299,8 @@
                   {trendData.months.map((m) => (
                     <div key={m.mk} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
                       <div className="w-full flex items-end justify-center gap-1 h-28">
-                        <div className="w-3 sm:w-4 rounded-t-md bg-[#0F5149] transition-all" style={{ height: `${Math.max(4, Math.round((m.inc / trendData.maxVal) * 100))}%` }} title={`வரவு: ${formatRs(m.inc)}`} />
-                        <div className="w-3 sm:w-4 rounded-t-md bg-[#9E1B32] transition-all" style={{ height: `${Math.max(4, Math.round((m.exp / trendData.maxVal) * 100))}%` }} title={`செலவு: ${formatRs(m.exp)}`} />
+                        <div className="w-3 sm:w-4 rounded-t-md bg-[#0F5149] transition-all" style={{ height: `${Math.max(4, Math.round((m.inc / trendData.maxVal) * 100))}%` }} />
+                        <div className="w-3 sm:w-4 rounded-t-md bg-[#9E1B32] transition-all" style={{ height: `${Math.max(4, Math.round((m.exp / trendData.maxVal) * 100))}%` }} />
                       </div>
                       <span className={`text-[10px] font-bold ${m.mk === selectedMonth ? 'text-[#3E0A16] underline' : 'text-[#7A5E57]'}`}>{m.label}</span>
                     </div>
@@ -1333,61 +1313,79 @@
               <h3 className="font-serif-tamil text-base font-bold text-[#3E0A16]">விரைவுச் செலவுப் பதிவு</h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {BUDGET_CATEGORIES.map((c) => (
-                  <button type="button" key={c.id} onClick={() => setExpForm((p) => ({ ...p, categoryId: c.id, subItem: c.subItems[0] }))} className={`flex items-center gap-2 p-2.5 rounded-xl border text-left text-xs font-semibold ${expForm.categoryId === c.id ? 'bg-[#3E0A16] text-[#F5DC93] border-[#D4AF37]' : 'bg-[#FAF6EE] text-[#3E0A16] border-[#D4AF37]/30'}`}>
+                  <button type="button" key={c.id} onClick={() => { vibrate(6); setExpForm((p) => ({ ...p, categoryId: c.id, subItem: c.subItems[0] })); }} className={`tap-scale flex items-center gap-2 p-2.5 rounded-2xl border text-left text-xs font-bold ${expForm.categoryId === c.id ? 'bg-[#3E0A16] text-[#F5DC93] border-[#D4AF37] shadow' : 'bg-[#FAF6EE] text-[#3E0A16] border-[#D4AF37]/30'}`}>
                     <span>{c.emoji}</span><span className="truncate">{c.label}</span>
                   </button>
                 ))}
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {activeCat.subItems.map((sub) => (
-                  <button type="button" key={sub} onClick={() => setExpForm((p) => ({ ...p, subItem: sub }))} className={`px-3 py-1 rounded-full text-xs font-semibold border ${expForm.subItem === sub ? 'bg-[#D4AF37] text-[#3E0A16] border-[#B87314]' : 'bg-[#FAF6EE] text-[#5B1022] border-[#D4AF37]/35'}`}>{sub}</button>
+                  <button type="button" key={sub} onClick={() => setExpForm((p) => ({ ...p, subItem: sub }))} className={`px-3 py-1.5 rounded-full text-xs font-bold border ${expForm.subItem === sub ? 'bg-[#D4AF37] text-[#3E0A16] border-[#B87314]' : 'bg-[#FAF6EE] text-[#5B1022] border-[#D4AF37]/35'}`}>{sub}</button>
                 ))}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-                <input type="text" required placeholder="செலவு விவரம்" value={expForm.subItem} onChange={(e) => setExpForm({ ...expForm, subItem: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                <input type="number" required placeholder="தொகை (Rs.) *" value={expForm.amount} onChange={(e) => setExpForm({ ...expForm, amount: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm font-bold" />
-                <input type="date" required value={expForm.date} onChange={(e) => setExpForm({ ...expForm, date: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                <select value={expForm.paymentMode} onChange={(e) => setExpForm({ ...expForm, paymentMode: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm">
-                  {PAYMENT_MODES.map((m) => <option key={m} value={m}>{m}</option>)}
-                </select>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-end">
+                <div>
+                  <label className="block text-[11px] font-bold text-[#5B1022] mb-1">செலவு விவரம் *</label>
+                  <input type="text" required value={expForm.subItem} onChange={(e) => setExpForm({ ...expForm, subItem: e.target.value })} className="modern-input" />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-[#5B1022] mb-1">தொகை (Rs.) *</label>
+                  <input type="number" required placeholder="உ-ம்: 2500" value={expForm.amount} onChange={(e) => setExpForm({ ...expForm, amount: e.target.value })} className="modern-input font-bold" />
+                </div>
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[11px] font-bold text-[#5B1022]">திகதி *</label>
+                    <div className="flex gap-1">
+                      <button type="button" onClick={() => setExpForm({ ...expForm, date: todayIso() })} className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FDF4DC] text-[#3E0A16]">இன்று</button>
+                      <button type="button" onClick={() => setExpForm({ ...expForm, date: yesterdayIso() })} className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FAF6EE] text-[#7A5E57]">நேற்று</button>
+                    </div>
+                  </div>
+                  <input type="date" required value={expForm.date} onChange={(e) => setExpForm({ ...expForm, date: e.target.value })} className="modern-input" />
+                </div>
+                <ModernPicker
+                  label="கொடுப்பனவு முறை"
+                  value={expForm.paymentMode}
+                  options={PAYMENT_MODES}
+                  onChange={(val) => setExpForm({ ...expForm, paymentMode: val })}
+                />
               </div>
+
               {showMeter && (
-                <div className="p-3 rounded-xl bg-[#FDF4DC]/80 border border-[#D4AF37]/60 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  <input type="number" placeholder="முந்தைய வாசிப்பு" value={expForm.prevReading} onChange={(e) => handleReading('prevReading', e.target.value)} className="px-3 py-1.5 rounded-lg bg-white border border-[#D4AF37]/50 text-xs" />
-                  <input type="number" placeholder="தற்போதைய வாசிப்பு" value={expForm.currReading} onChange={(e) => handleReading('currReading', e.target.value)} className="px-3 py-1.5 rounded-lg bg-white border border-[#D4AF37]/50 text-xs" />
-                  <input type="text" placeholder="அலகுகள் (Units)" value={expForm.meterReading} onChange={(e) => setExpForm({ ...expForm, meterReading: e.target.value })} className="px-3 py-1.5 rounded-lg bg-white border border-[#D4AF37] text-xs font-bold" />
-                  <div className="bg-white px-3 py-1.5 rounded-lg border border-[#D4AF37]/50 text-xs flex flex-col justify-center">
+                <div className="p-3 rounded-2xl bg-[#FDF4DC]/80 border border-[#D4AF37]/60 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <input type="number" placeholder="முந்தைய வாசிப்பு" value={expForm.prevReading} onChange={(e) => handleReading('prevReading', e.target.value)} className="px-3 py-2 rounded-xl bg-white border border-[#D4AF37]/50 text-xs" />
+                  <input type="number" placeholder="தற்போதைய வாசிப்பு" value={expForm.currReading} onChange={(e) => handleReading('currReading', e.target.value)} className="px-3 py-2 rounded-xl bg-white border border-[#D4AF37]/50 text-xs" />
+                  <input type="text" placeholder="அலகுகள் (Units)" value={expForm.meterReading} onChange={(e) => setExpForm({ ...expForm, meterReading: e.target.value })} className="px-3 py-2 rounded-xl bg-white border border-[#D4AF37] text-xs font-bold" />
+                  <div className="bg-white px-3 py-2 rounded-xl border border-[#D4AF37]/50 text-xs flex flex-col justify-center">
                     <span className="text-[10px] text-[#7A5E57]">1 அலகின் விலை</span>
                     <strong className="text-[#0F5149]">{costPerUnit ? `Rs. ${costPerUnit}` : '—'}</strong>
                   </div>
                 </div>
               )}
+
               <div className="flex flex-col sm:flex-row gap-2.5">
-                <input type="text" placeholder="குறிப்பு (விருப்பம்)" value={expForm.notes} onChange={(e) => setExpForm({ ...expForm, notes: e.target.value })} className="flex-1 px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                <button type="submit" className="tap-scale px-6 py-2 rounded-xl bg-gradient-to-r from-[#3E0A16] to-[#5B1022] text-[#F5DC93] text-sm font-bold shadow">+ செலவைப் பதிவு செய்</button>
+                <input type="text" placeholder="குறிப்பு (விருப்பம்)" value={expForm.notes} onChange={(e) => setExpForm({ ...expForm, notes: e.target.value })} className="modern-input flex-1" />
+                <button type="submit" className="tap-scale px-6 py-3 rounded-2xl bg-gradient-to-r from-[#3E0A16] to-[#5B1022] text-[#F5DC93] text-sm font-extrabold shadow-lg">+ செலவைப் பதிவு செய்</button>
               </div>
             </form>
 
             <div className="glass-card rounded-2xl p-5 border border-[#D4AF37]/35 space-y-3">
-              <div className="flex flex-wrap gap-1.5">
-                <button onClick={() => setCategoryFilter('all')} className={`px-3 py-1 rounded-full text-xs font-semibold ${categoryFilter === 'all' ? 'bg-[#3E0A16] text-[#F5DC93]' : 'bg-[#FAF6EE] text-[#5B1022]'}`}>அனைத்தும்</button>
+              <div className="flex gap-1.5 overflow-x-auto pb-1">
+                <button onClick={() => setCategoryFilter('all')} className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold ${categoryFilter === 'all' ? 'bg-[#3E0A16] text-[#F5DC93]' : 'bg-[#FAF6EE] text-[#5B1022]'}`}>அனைத்தும்</button>
                 {BUDGET_CATEGORIES.map((c) => (
-                  <button key={c.id} onClick={() => setCategoryFilter(c.id)} className={`px-3 py-1 rounded-full text-xs font-semibold ${categoryFilter === c.id ? 'bg-[#3E0A16] text-[#F5DC93]' : 'bg-[#FAF6EE] text-[#5B1022]'}`}>{c.emoji} {c.label}</button>
+                  <button key={c.id} onClick={() => setCategoryFilter(c.id)} className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold ${categoryFilter === c.id ? 'bg-[#3E0A16] text-[#F5DC93]' : 'bg-[#FAF6EE] text-[#5B1022]'}`}>{c.emoji} {c.label}</button>
                 ))}
               </div>
               <div className="space-y-2">
                 {filteredExpenses.map((e) => {
                   const cat = BUDGET_CATEGORIES.find((c) => c.id === e.categoryId);
                   return (
-                    <div key={e.id} className="flex items-center justify-between p-3 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/25">
+                    <div key={e.id} className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FAF6EE] border border-[#D4AF37]/25">
                       <div>
-                        <div className="text-sm font-bold text-[#3E0A16]">
-                          {cat?.emoji} {e.subItem} {e.meterReading && <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-[#FDF4DC] text-[#B87314]">⚡ {e.meterReading}</span>}
-                        </div>
+                        <div className="text-sm font-bold text-[#3E0A16]">{cat?.emoji} {e.subItem} {e.meterReading && <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-[#FDF4DC] text-[#B87314]">⚡ {e.meterReading}</span>}</div>
                         <div className="text-[11px] text-[#7A5E57]">{formatDateTamil(e.date)} · {e.paymentMode} {e.notes ? `· ${e.notes}` : ''}</div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-[#9E1B32]">{formatRs(e.amount)}</span>
+                        <span className="text-sm font-extrabold text-[#9E1B32]">{formatRs(e.amount)}</span>
                         <button onClick={() => setConfirmDialog({ title: 'செலவை நீக்கவா?', message: `${e.subItem} (${formatRs(e.amount)}) நீக்கவா?`, onConfirm: () => { setBudgetData((p) => ({ ...p, expenses: (p.expenses || []).filter((x) => x.id !== e.id) })); setConfirmDialog(null); } })} className="p-1 text-[#9E1B32]"><Icons.Trash className="w-4 h-4" /></button>
                       </div>
                     </div>
@@ -1406,48 +1404,38 @@
             </table>
           </div>
 
-          {showIncomeModal && (
-            <div className="no-print fixed inset-0 bg-[#2A0810]/60 z-50 flex items-center justify-center p-4">
-              <div className="bg-[#FFFDF9] animate-pop rounded-2xl max-w-md w-full p-6 border border-[#D4AF37]/45">
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className="font-serif-tamil text-lg font-bold text-[#3E0A16]">புதிய வருமானம்</h3>
-                  <button onClick={() => setShowIncomeModal(false)}><Icons.X className="w-5 h-5" /></button>
-                </div>
-                <form onSubmit={handleSaveIncome} className="space-y-3">
-                  <select value={incForm.source} onChange={(e) => setIncForm({ ...incForm, source: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm">
-                    {INCOME_SOURCES.map((s) => <option key={s} value={s}>{s}</option>)}
-                  </select>
-                  <input type="number" required placeholder="தொகை (Rs.) *" value={incForm.amount} onChange={(e) => setIncForm({ ...incForm, amount: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  <input type="date" required value={incForm.date} onChange={(e) => setIncForm({ ...incForm, date: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  <div className="flex justify-end gap-2 pt-2">
-                    <button type="button" onClick={() => setShowIncomeModal(false)} className="px-4 py-2 text-sm">ரத்து</button>
-                    <button type="submit" className="px-5 py-2 rounded-xl text-sm font-bold bg-[#0F5149] text-white">சேமி</button>
-                  </div>
-                </form>
+          <BottomSheet open={showIncomeSheet} onClose={() => setShowIncomeSheet(false)} title="புதிய வருமானம்" subtitle="வருமான மூலத்தைத் தேர்ந்தெடுக்கவும்">
+            <form onSubmit={handleSaveIncome} className="space-y-3.5">
+              <ModernPicker
+                label="வருமான மூலம்"
+                value={incForm.source}
+                options={INCOME_SOURCES}
+                onChange={(val) => setIncForm({ ...incForm, source: val })}
+              />
+              <div className="grid grid-cols-2 gap-2.5">
+                <input type="number" required placeholder="தொகை (Rs.) *" value={incForm.amount} onChange={(e) => setIncForm({ ...incForm, amount: e.target.value })} className="modern-input font-bold" />
+                <input type="date" required value={incForm.date} onChange={(e) => setIncForm({ ...incForm, date: e.target.value })} className="modern-input" />
               </div>
-            </div>
-          )}
+              <input type="text" placeholder="குறிப்பு (விருப்பம்)" value={incForm.notes} onChange={(e) => setIncForm({ ...incForm, notes: e.target.value })} className="modern-input" />
+              <button type="submit" className="tap-scale w-full py-3.5 rounded-2xl bg-[#0F5149] text-white text-sm font-extrabold shadow-lg">✓ வருமானத்தைச் சேமி</button>
+            </form>
+          </BottomSheet>
         </div>
       );
     }
 
     // =========================================================================
-    // MODULE 6: அழைப்பிதழ் & விருந்தினர் பட்டியல்
+    // MODULE 6: அழைப்பிதழ் & விருந்தினர் பட்டியல் (MODERN PICKER + BOTTOM SHEET)
     // =========================================================================
     function InvitationsModule({ invitationsData, setInvitationsData, moiRecords, showToast, setConfirmDialog }) {
       const inviteEvents = invitationsData?.events || [];
       const allGuests = invitationsData?.guests || [];
-      const [selectedEventId, setSelectedEventId] = useState(inviteEvents[0]?.id || '');
       const [selectedCategory, setSelectedCategory] = useState('all');
-      const [showGuestModal, setShowGuestModal] = useState(false);
+      const [showGuestSheet, setShowGuestSheet] = useState(false);
 
-      const [guestForm, setGuestForm] = useState({
-        name: '', category: 'father_relatives', priority: 'vip', phone: '', village: '',
-        headcount: '2', method: INVITE_METHODS[0], status: 'pending', notes: '',
-      });
-
-      const activeEvent = inviteEvents.find((e) => e.id === selectedEventId) || inviteEvents[0] || null;
-      const eventGuests = activeEvent ? allGuests.filter((g) => g.eventId === activeEvent.id) : [];
+      const [guestForm, setGuestForm] = useState({ name: '', category: 'father_relatives', phone: '', headcount: '2', status: 'pending' });
+      const activeEvent = inviteEvents[0] || null;
+      const eventGuests = activeEvent ? allGuests.filter((g) => g.eventId === activeEvent.id) : allGuests;
 
       const handleImportMoi = () => {
         if (!activeEvent) return;
@@ -1457,7 +1445,7 @@
           const n = (r.personName || '').trim();
           if (n && !existing.has(n.toLowerCase())) {
             existing.add(n.toLowerCase());
-            toAdd.push({ id: `guest_moi_${Date.now()}_${idx}`, eventId: activeEvent.id, name: n, category: 'neighbors_vip', priority: 'regular', phone: '', village: r.village || '', headcount: 2, method: INVITE_METHODS[0], status: 'pending', notes: 'மொய் பட்டியலிலிருந்து சேர்க்கப்பட்டது' });
+            toAdd.push({ id: `guest_moi_${Date.now()}_${idx}`, eventId: activeEvent.id, name: n, category: 'neighbors_vip', phone: '', headcount: 2, status: 'pending' });
           }
         });
         if (toAdd.length === 0) { showToast('அனைவரும் ஏற்கனவே பட்டியலில் உள்ளனர்.'); return; }
@@ -1468,10 +1456,11 @@
       const handleSaveGuest = (e) => {
         e.preventDefault();
         if (!guestForm.name.trim() || !activeEvent) return;
+        vibrate(12);
         setInvitationsData((p) => ({ ...p, guests: [{ id: `guest_${Date.now()}`, ...guestForm, eventId: activeEvent.id, headcount: Number(guestForm.headcount) || 1 }, ...(p.guests || [])] }));
         showToast('உறவினர் சேர்க்கப்பட்டார்.');
-        setShowGuestModal(false);
-        setGuestForm({ name: '', category: 'father_relatives', priority: 'vip', phone: '', village: '', headcount: '2', method: INVITE_METHODS[0], status: 'pending', notes: '' });
+        setShowGuestSheet(false);
+        setGuestForm({ name: '', category: 'father_relatives', phone: '', headcount: '2', status: 'pending' });
       };
 
       const cycleStatus = (g) => {
@@ -1498,19 +1487,15 @@
               <p className="text-xs text-[#7A5E57]">உறவினர் வகைப்பாடு, வருகை உறுதி &amp; WhatsApp அழைப்பிதழ்</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <button onClick={handleImportMoi} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FDF4DC] text-[#3E0A16] border border-[#D4AF37] text-xs font-bold">
-                <Icons.ClipboardList className="w-4 h-4 text-[#B87314]" /> மொய் பட்டியலிலிருந்து சேர்
-              </button>
-              <button onClick={() => setShowGuestModal(true)} className="tap-scale inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3E0A16] text-[#F5DC93] text-xs font-bold shadow">
-                <Icons.Plus className="w-4 h-4" /> உறவினர் சேர்
-              </button>
+              <button onClick={handleImportMoi} className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-[#FDF4DC] text-[#3E0A16] border border-[#D4AF37] text-xs font-bold"><Icons.ClipboardList className="w-4 h-4 text-[#B87314]" /> மொய் பட்டியலிலிருந்து சேர்</button>
+              <button onClick={() => { vibrate(8); setShowGuestSheet(true); }} className="tap-scale inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#3E0A16] text-[#F5DC93] text-xs font-bold shadow"><Icons.Plus className="w-4 h-4" /> உறவினர் சேர்</button>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
-            <button onClick={() => setSelectedCategory('all')} className={`px-3 py-1.5 rounded-full text-xs font-semibold ${selectedCategory === 'all' ? 'bg-[#3E0A16] text-[#F5DC93]' : 'bg-[#FFFDF9] text-[#5B1022] border border-[#D4AF37]/30'}`}>அனைத்தும் ({eventGuests.length})</button>
+          <div className="flex gap-1.5 overflow-x-auto pb-1">
+            <button onClick={() => setSelectedCategory('all')} className={`shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold ${selectedCategory === 'all' ? 'bg-[#3E0A16] text-[#F5DC93]' : 'bg-[#FFFDF9] text-[#5B1022] border border-[#D4AF37]/30'}`}>அனைத்தும் ({eventGuests.length})</button>
             {INVITE_CATEGORIES.map((c) => (
-              <button key={c.id} onClick={() => setSelectedCategory(c.id)} className={`px-3 py-1.5 rounded-full text-xs font-semibold ${selectedCategory === c.id ? 'bg-[#3E0A16] text-[#F5DC93]' : 'bg-[#FFFDF9] text-[#5B1022] border border-[#D4AF37]/30'}`}>{c.emoji} {c.label}</button>
+              <button key={c.id} onClick={() => setSelectedCategory(c.id)} className={`shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold ${selectedCategory === c.id ? 'bg-[#3E0A16] text-[#F5DC93]' : 'bg-[#FFFDF9] text-[#5B1022] border border-[#D4AF37]/30'}`}>{c.emoji} {c.label}</button>
             ))}
           </div>
 
@@ -1539,49 +1524,48 @@
             )}
           </div>
 
-          {showGuestModal && (
-            <div className="fixed inset-0 bg-[#2A0810]/60 z-50 flex items-center justify-center p-4">
-              <div className="bg-[#FFFDF9] animate-pop rounded-2xl max-w-md w-full p-6 border border-[#D4AF37]/45">
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className="font-serif-tamil text-lg font-bold text-[#3E0A16]">உறவினர் சேர்</h3>
-                  <button onClick={() => setShowGuestModal(false)}><Icons.X className="w-5 h-5" /></button>
-                </div>
-                <form onSubmit={handleSaveGuest} className="space-y-3">
-                  <input type="text" required placeholder="பெயர் *" value={guestForm.name} onChange={(e) => setGuestForm({ ...guestForm, name: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  <select value={guestForm.category} onChange={(e) => setGuestForm({ ...guestForm, category: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm">
-                    {INVITE_CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.label}</option>)}
-                  </select>
-                  <div className="grid grid-cols-2 gap-2">
-                    <input type="text" placeholder="தொலைபேசி" value={guestForm.phone} onChange={(e) => setGuestForm({ ...guestForm, phone: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                    <input type="number" min="1" placeholder="நபர்கள்" value={guestForm.headcount} onChange={(e) => setGuestForm({ ...guestForm, headcount: e.target.value })} className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/35 text-sm" />
-                  </div>
-                  <div className="flex justify-end gap-2 pt-2">
-                    <button type="button" onClick={() => setShowGuestModal(false)} className="px-4 py-2 text-sm">ரத்து</button>
-                    <button type="submit" className="px-5 py-2 rounded-xl text-sm font-bold bg-[#3E0A16] text-[#F5DC93]">சேமி</button>
-                  </div>
-                </form>
+          <BottomSheet open={showGuestSheet} onClose={() => setShowGuestSheet(false)} title="உறவினர் சேர்" subtitle="அழைப்பிதழ் பட்டியலில் சேர்க்கவும்">
+            <form onSubmit={handleSaveGuest} className="space-y-3.5">
+              <input type="text" required placeholder="பெயர் *" value={guestForm.name} onChange={(e) => setGuestForm({ ...guestForm, name: e.target.value })} className="modern-input" />
+              <ModernPicker
+                label="உறவினர் வகை"
+                value={guestForm.category}
+                options={INVITE_CATEGORIES}
+                onChange={(val) => setGuestForm({ ...guestForm, category: val })}
+              />
+              <div className="grid grid-cols-2 gap-2.5">
+                <input type="text" placeholder="தொலைபேசி" value={guestForm.phone} onChange={(e) => setGuestForm({ ...guestForm, phone: e.target.value })} className="modern-input" />
+                <input type="number" min="1" placeholder="நபர்கள்" value={guestForm.headcount} onChange={(e) => setGuestForm({ ...guestForm, headcount: e.target.value })} className="modern-input" />
               </div>
-            </div>
-          )}
+              <button type="submit" className="tap-scale w-full py-3.5 rounded-2xl bg-[#3E0A16] text-[#F5DC93] text-sm font-extrabold shadow-lg">✓ உறவினரைச் சேமி</button>
+            </form>
+          </BottomSheet>
         </div>
       );
     }
 
     // =========================================================================
-    // MAIN APP SHELL (SPOTLIGHT SEARCH, PIN LOCK, DARK MODE, FAB & STORAGE)
+    // MAIN APP SHELL (MODERN NAVIGATION, EPICOLLLECT DRIVE SYNC & PIN LOCK)
     // =========================================================================
     function App() {
       const [activeTab, setActiveTab] = useState('dashboard');
       const [darkMode, setDarkMode] = useState(() => localStorage.getItem('kp_dark_mode') === 'true');
       const [showSpotlight, setShowSpotlight] = useState(false);
       const [spotlightQuery, setSpotlightQuery] = useState('');
-      const [showSettingsModal, setShowSettingsModal] = useState(false);
+      const [showSettingsSheet, setShowSettingsSheet] = useState(false);
+      const [showDriveGuide, setShowDriveGuide] = useState(false);
       const [pinInput, setPinInput] = useState('');
       const [savedPin, setSavedPin] = useState(() => localStorage.getItem(PIN_KEY) || '');
       const [isLocked, setIsLocked] = useState(() => Boolean(localStorage.getItem(PIN_KEY)));
       const [toast, setToast] = useState(null);
       const [confirmDialog, setConfirmDialog] = useState(null);
       const [fabOpen, setFabOpen] = useState(false);
+
+      // Epicollect-Style Google Drive Auto-Sync state
+      const [driveUrl, setDriveUrl] = useState(() => localStorage.getItem(DRIVE_URL_KEY) || '');
+      const [driveUrlInput, setDriveUrlInput] = useState(() => localStorage.getItem(DRIVE_URL_KEY) || '');
+      const [syncStatus, setSyncStatus] = useState(() => (localStorage.getItem(DRIVE_URL_KEY) ? 'synced' : 'idle'));
+      const [lastSyncTime, setLastSyncTime] = useState(() => localStorage.getItem(LAST_SYNC_KEY) || '');
 
       useEffect(() => {
         document.body.classList.toggle('dark-mode', darkMode);
@@ -1593,10 +1577,7 @@
       }, []);
 
       const initial = useMemo(() => {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) return JSON.parse(raw);
-        } catch {}
+        try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw); } catch {}
         return getInitialData();
       }, []);
 
@@ -1606,25 +1587,89 @@
       const [budgetData, setBudgetData] = useState(initial.budgetData || getInitialData().budgetData);
       const [invitationsData, setInvitationsData] = useState(initial.invitationsData || getInitialData().invitationsData);
 
+      const getAllPayload = () => ({ events, moiRecords, loans, budgetData, invitationsData, updatedAt: new Date().toISOString() });
+
+      // Debounced Local Save + Epicollect-style Auto Google Drive Sync (4s)
+      const isFirstRender = useRef(true);
       useEffect(() => {
-        const timer = setTimeout(() => {
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ events, moiRecords, loans, budgetData, invitationsData })); } catch {}
-        }, 350);
-        return () => clearTimeout(timer);
-      }, [events, moiRecords, loans, budgetData, invitationsData]);
+        const payload = { events, moiRecords, loans, budgetData, invitationsData };
+        const localTimer = setTimeout(() => {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch {}
+        }, 300);
+
+        if (isFirstRender.current) { isFirstRender.current = false; return () => clearTimeout(localTimer); }
+
+        let cloudTimer;
+        if (driveUrl) {
+          setSyncStatus(navigator.onLine ? 'pending' : 'offline');
+          if (navigator.onLine) {
+            cloudTimer = setTimeout(() => { pushToGoogleDrive(driveUrl, payload, true); }, 4000);
+          }
+        }
+        return () => { clearTimeout(localTimer); if (cloudTimer) clearTimeout(cloudTimer); };
+      }, [events, moiRecords, loans, budgetData, invitationsData, driveUrl]);
 
       const showToast = (msg, type = 'success') => {
         setToast({ msg, type });
         setTimeout(() => setToast(null), 3000);
       };
 
+      const pushToGoogleDrive = async (url = driveUrl, dataObj = getAllPayload(), silent = false) => {
+        if (!url) return;
+        if (!navigator.onLine) { setSyncStatus('offline'); if (!silent) showToast('இணையம் இல்லை — ஆன்லைன் வந்ததும் தானாக ஒத்திசைக்கும்.', 'error'); return; }
+        setSyncStatus('syncing');
+        try {
+          await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ data: dataObj }) });
+          const nowStr = new Date().toLocaleTimeString('ta-LK', { hour: '2-digit', minute: '2-digit' });
+          setLastSyncTime(nowStr);
+          localStorage.setItem(LAST_SYNC_KEY, nowStr);
+          setSyncStatus('synced');
+          if (!silent) showToast('☁️ Google Drive-இல் வெற்றிகரமாக ஒத்திசைக்கப்பட்டது!');
+        } catch {
+          setSyncStatus('error');
+          if (!silent) showToast('Drive ஒத்திசைவில் சிக்கல்.', 'error');
+        }
+      };
+
+      const pullFromGoogleDrive = async () => {
+        if (!driveUrl) { showToast('முதலில் Google Drive URL-ஐ இணைக்கவும்.', 'error'); return; }
+        setSyncStatus('syncing');
+        try {
+          const res = await fetch(driveUrl);
+          const json = await res.json();
+          if (json.ok && json.data) {
+            if (json.data.events) setEvents(json.data.events);
+            if (json.data.moiRecords) setMoiRecords(json.data.moiRecords);
+            if (json.data.loans) setLoans(json.data.loans);
+            if (json.data.budgetData) setBudgetData(json.data.budgetData);
+            if (json.data.invitationsData) setInvitationsData(json.data.invitationsData);
+            setSyncStatus('synced');
+            showToast('☁️ Google Drive-இலிருந்து தரவுகள் மீட்டெடுக்கப்பட்டன!');
+          } else { setSyncStatus('error'); showToast('Drive-இல் பேக்கப் கோப்பு இல்லை.', 'error'); }
+        } catch { setSyncStatus('error'); showToast('Drive மீட்பில் சிக்கல்.', 'error'); }
+      };
+
       const handleBackup = () => {
-        const blob = new Blob([JSON.stringify({ events, moiRecords, loans, budgetData, invitationsData }, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify(getAllPayload(), null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url; a.download = `kudumba-pezhai-backup-${new Date().toISOString().split('T')[0]}.json`; a.click();
+        a.href = url; a.download = `kudumba-pezhai-backup-${todayIso()}.json`; a.click();
         URL.revokeObjectURL(url);
-        showToast('தரவு காப்பு (Backup JSON) பதிவிறக்கப்பட்டது!');
+        showToast('ஆஃப்லைன் பேக்கப் (.json) பதிவிறக்கப்பட்டது!');
+      };
+
+      const handleShareBackup = async () => {
+        const jsonText = JSON.stringify(getAllPayload(), null, 2);
+        const fileName = `kudumba-pezhai-backup-${todayIso()}.json`;
+        try {
+          const file = new File([jsonText], fileName, { type: 'application/json' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: 'குடும்பப் பேழை பேக்கப்', files: [file] });
+            showToast('பேக்கப் பகிரப்பட்டது!');
+            return;
+          }
+        } catch {}
+        handleBackup();
       };
 
       const handleRestore = (e) => {
@@ -1633,12 +1678,12 @@
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const parsed = JSON.parse(reader.result);
-            if (parsed.events) setEvents(parsed.events);
-            if (parsed.moiRecords) setMoiRecords(parsed.moiRecords);
-            if (parsed.loans) setLoans(parsed.loans);
-            if (parsed.budgetData) setBudgetData(parsed.budgetData);
-            if (parsed.invitationsData) setInvitationsData(parsed.invitationsData);
+            const p = JSON.parse(reader.result);
+            if (p.events) setEvents(p.events);
+            if (p.moiRecords) setMoiRecords(p.moiRecords);
+            if (p.loans) setLoans(p.loans);
+            if (p.budgetData) setBudgetData(p.budgetData);
+            if (p.invitationsData) setInvitationsData(p.invitationsData);
             showToast('தரவுகள் வெற்றிகரமாக மீட்டெடுக்கப்பட்டன!');
           } catch { showToast('தவறான Backup கோப்பு.', 'error'); }
         };
@@ -1649,33 +1694,18 @@
         e.preventDefault();
         if (!/^\d{4}$/.test(pinInput)) { showToast('சரியாக 4 இலக்க எண்களை உள்ளிடவும்.', 'error'); return; }
         localStorage.setItem(PIN_KEY, pinInput);
-        setSavedPin(pinInput);
-        setPinInput('');
+        setSavedPin(pinInput); setPinInput('');
         showToast('4-இலக்க App Lock PIN அமைக்கப்பட்டது! 🔒');
-      };
-
-      const handleRemovePin = () => {
-        localStorage.removeItem(PIN_KEY);
-        setSavedPin('');
-        showToast('App Lock PIN நீக்கப்பட்டது.');
       };
 
       const spotlightResults = useMemo(() => {
         const q = spotlightQuery.trim().toLowerCase();
         if (!q) return [];
         const res = [];
-        moiRecords.filter((r) => (r.personName || '').toLowerCase().includes(q)).slice(0, 5).forEach((r) =>
-          res.push({ type: 'மொய்', title: r.personName, sub: formatRs(r.amount), tab: 'moi' })
-        );
-        (budgetData.expenses || []).filter((e) => (e.subItem || '').toLowerCase().includes(q) || (e.notes || '').toLowerCase().includes(q)).slice(0, 4).forEach((e) =>
-          res.push({ type: 'செலவு', title: e.subItem, sub: `${formatRs(e.amount)} · ${formatDateTamil(e.date)}`, tab: 'budget' })
-        );
-        events.filter((ev) => (ev.personName || '').toLowerCase().includes(q)).slice(0, 3).forEach((ev) =>
-          res.push({ type: 'நிகழ்வு', title: ev.personName, sub: formatDateTamil(ev.date), tab: 'events' })
-        );
-        loans.filter((l) => (l.borrowerName || '').toLowerCase().includes(q)).slice(0, 3).forEach((l) =>
-          res.push({ type: 'கடன்', title: l.borrowerName, sub: formatRs(l.principal), tab: 'lending' })
-        );
+        moiRecords.filter((r) => (r.personName || '').toLowerCase().includes(q)).slice(0, 5).forEach((r) => res.push({ type: 'மொய்', title: r.personName, sub: formatRs(r.amount), tab: 'moi' }));
+        (budgetData.expenses || []).filter((e) => (e.subItem || '').toLowerCase().includes(q) || (e.notes || '').toLowerCase().includes(q)).slice(0, 4).forEach((e) => res.push({ type: 'செலவு', title: e.subItem, sub: `${formatRs(e.amount)} · ${formatDateTamil(e.date)}`, tab: 'budget' }));
+        events.filter((ev) => (ev.personName || '').toLowerCase().includes(q)).slice(0, 3).forEach((ev) => res.push({ type: 'நிகழ்வு', title: ev.personName, sub: formatDateTamil(ev.date), tab: 'events' }));
+        loans.filter((l) => (l.borrowerName || '').toLowerCase().includes(q)).slice(0, 3).forEach((l) => res.push({ type: 'கடன்', title: l.borrowerName, sub: formatRs(l.principal), tab: 'lending' }));
         return res;
       }, [spotlightQuery, moiRecords, budgetData, events, loans]);
 
@@ -1683,68 +1713,68 @@
         { id: 'dashboard', label: 'முகப்பு', icon: Icons.Dashboard },
         { id: 'budget', label: 'பட்ஜெட்', icon: Icons.Wallet },
         { id: 'moi', label: 'மொய்', icon: Icons.Gift },
-        { id: 'events', label: 'நிகழ்வுகள்', icon: Icons.CalendarHeart },
+        { id: 'events', label: 'நிகழ்வு', icon: Icons.CalendarHeart },
         { id: 'invitations', label: 'அழைப்பு', icon: Icons.Mail },
         { id: 'lending', label: 'கடன்', icon: Icons.Landmark },
       ];
 
-      if (isLocked && savedPin) {
-        return <PinLockScreen savedPin={savedPin} onUnlock={() => setIsLocked(false)} />;
-      }
+      const syncBadgeText = syncStatus === 'syncing' ? '🔄 ஒத்திசைக்கிறது' : syncStatus === 'synced' ? '☁️✓ Drive' : syncStatus === 'pending' ? '⏳ நிலுவை' : syncStatus === 'offline' ? '📴 ஆஃப்லைன்' : '';
+
+      if (isLocked && savedPin) return <PinLockScreen savedPin={savedPin} onUnlock={() => setIsLocked(false)} />;
 
       return (
         <div className="min-h-screen flex flex-col lg:flex-row">
           {/* DESKTOP SIDEBAR */}
           <aside className="no-print hidden lg:flex lg:flex-col w-68 bg-gradient-to-b from-[#3E0A16] via-[#4D0D1C] to-[#2A060E] text-[#FAF6EE] border-r border-[#D4AF37]/30 shrink-0 sticky top-0 h-screen">
             <div className="p-5 border-b border-[#D4AF37]/25 flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37] flex items-center justify-center overflow-hidden shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37] flex items-center justify-center overflow-hidden shrink-0">
                 <img src="./icon-192.png" alt="Logo" className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'block'; }} />
                 <span style={{ display: 'none' }} className="text-2xl">🪔</span>
               </div>
               <div>
                 <h1 className="font-serif-tamil text-xl font-bold text-[#F5DC93] leading-tight">குடும்பப் பேழை</h1>
-                <p className="text-[10px] text-[#E8C872]/80 tracking-widest uppercase">Kudumba Pezhai v3.0</p>
+                <p className="text-[10px] text-[#E8C872]/80 tracking-widest uppercase">Modern v4.0</p>
               </div>
             </div>
-
             <div className="px-4 pt-4">
-              <button onClick={() => setShowSpotlight(true)} className="w-full flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs text-[#F5DC93]/90 border border-[#D4AF37]/25">
+              <button onClick={() => setShowSpotlight(true)} className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 text-xs text-[#F5DC93]/90 border border-[#D4AF37]/25">
                 <Icons.Search className="w-3.5 h-3.5" /> விரைவுத் தேடல்...
               </button>
             </div>
-
             <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
               {navItems.map((item) => {
                 const IconComp = item.icon;
                 const active = activeTab === item.id;
                 return (
-                  <button key={item.id} onClick={() => { vibrate(); setActiveTab(item.id); }} className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${active ? 'bg-[#D4AF37] text-[#3E0A16] shadow-md' : 'text-[#FAF6EE]/85 hover:bg-white/10'}`}>
+                  <button key={item.id} onClick={() => { vibrate(); setActiveTab(item.id); }} className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition ${active ? 'bg-[#D4AF37] text-[#3E0A16] shadow-md' : 'text-[#FAF6EE]/85 hover:bg-white/10'}`}>
                     <IconComp className="w-4 h-4" /><span>{item.label}</span>
                   </button>
                 );
               })}
             </nav>
-
             <div className="p-4 border-t border-[#D4AF37]/25 space-y-2">
-              <button onClick={() => setShowSettingsModal(true)} className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#F5DC93] text-xs font-semibold">
-                <Icons.Settings className="w-3.5 h-3.5" /> அமைப்புகள் &amp; PIN Lock
+              <button onClick={() => setShowSettingsSheet(true)} className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-[#F5DC93] text-xs font-bold">
+                <Icons.Settings className="w-3.5 h-3.5" /> அமைப்புகள் &amp; Drive பேக்கப்
               </button>
-              <button onClick={() => setDarkMode(!darkMode)} className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#F5DC93] text-xs font-semibold">
+              <button onClick={() => setDarkMode(!darkMode)} className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-[#F5DC93] text-xs font-bold">
                 {darkMode ? '☀️ ஒளி பயன்முறை' : '🌙 இருள் பயன்முறை'}
               </button>
             </div>
           </aside>
 
-          {/* MOBILE TOP HEADER */}
+          {/* MOBILE HEADER */}
           <header className="no-print lg:hidden sticky top-0 z-40 bg-[#3E0A16]/95 backdrop-blur-md text-[#F5DC93] px-4 py-3 flex items-center justify-between shadow-md border-b border-[#D4AF37]/40">
             <div className="flex items-center gap-2.5">
-              <img src="./icon-192.png" alt="Logo" className="w-8 h-8 rounded-lg border border-[#D4AF37] object-cover bg-white" onError={(e) => { e.target.style.display = 'none'; }} />
-              <span className="font-serif-tamil text-lg font-bold">குடும்பப் பேழை</span>
+              <img src="./icon-192.png" alt="Logo" className="w-8 h-8 rounded-xl border border-[#D4AF37] object-cover bg-white" onError={(e) => { e.target.style.display = 'none'; }} />
+              <div>
+                <span className="font-serif-tamil text-lg font-bold leading-none block">குடும்பப் பேழை</span>
+                {syncBadgeText && <span className="text-[9px] text-[#E8C872] font-bold">{syncBadgeText}</span>}
+              </div>
             </div>
             <div className="flex items-center gap-1.5">
-              <button onClick={() => setShowSpotlight(true)} className="p-2 rounded-xl bg-white/10" title="தேடு"><Icons.Search className="w-4 h-4" /></button>
-              <button onClick={() => setDarkMode(!darkMode)} className="p-2 rounded-xl bg-white/10 text-xs">{darkMode ? '☀️' : '🌙'}</button>
-              <button onClick={() => setShowSettingsModal(true)} className="p-2 rounded-xl bg-white/10"><Icons.Settings className="w-4 h-4" /></button>
+              <button onClick={() => { vibrate(6); setShowSpotlight(true); }} className="tap-scale p-2 rounded-xl bg-white/10"><Icons.Search className="w-4 h-4" /></button>
+              <button onClick={() => { vibrate(6); setDarkMode(!darkMode); }} className="tap-scale p-2 rounded-xl bg-white/10 text-xs">{darkMode ? '☀️' : '🌙'}</button>
+              <button onClick={() => { vibrate(6); setShowSettingsSheet(true); }} className="tap-scale p-2 rounded-xl bg-white/10"><Icons.Settings className="w-4 h-4" /></button>
             </div>
           </header>
 
@@ -1758,13 +1788,13 @@
             {activeTab === 'invitations' && <InvitationsModule invitationsData={invitationsData} setInvitationsData={setInvitationsData} moiRecords={moiRecords} showToast={showToast} setConfirmDialog={setConfirmDialog} />}
           </main>
 
-          {/* MOBILE FLOATING BOTTOM NAVIGATION */}
-          <nav className="no-print lg:hidden fixed bottom-0 inset-x-0 bg-[#3E0A16]/95 backdrop-blur-md border-t border-[#D4AF37]/40 px-1 pt-1.5 safe-bottom flex justify-around z-40 shadow-2xl">
+          {/* MODERN MOBILE FLOATING PILL BOTTOM NAVIGATION */}
+          <nav className="no-print lg:hidden fixed bottom-0 inset-x-0 bg-[#3E0A16]/95 backdrop-blur-lg border-t border-[#D4AF37]/40 px-1.5 pt-1.5 safe-bottom flex justify-around z-40 shadow-2xl">
             {navItems.map((item) => {
               const IconComp = item.icon;
               const active = activeTab === item.id;
               return (
-                <button key={item.id} onClick={() => { vibrate(8); setActiveTab(item.id); }} className={`tap-scale flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-bold transition ${active ? 'text-[#3E0A16] bg-[#D4AF37] shadow-sm' : 'text-[#FAF6EE]/75'}`}>
+                <button key={item.id} onClick={() => { vibrate(8); setActiveTab(item.id); }} className={`tap-scale flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-2xl text-[10px] font-bold transition ${active ? 'text-[#3E0A16] bg-[#D4AF37] shadow' : 'text-[#FAF6EE]/75'}`}>
                   <IconComp className="w-4 h-4" />
                   <span className="truncate max-w-[52px]">{item.label}</span>
                 </button>
@@ -1772,7 +1802,7 @@
             })}
           </nav>
 
-          {/* FLOATING QUICK-ACTION BUTTON (FAB) */}
+          {/* FLOATING ACTION BUTTON (FAB) */}
           <div className="no-print fixed right-4 bottom-20 lg:bottom-6 z-40 flex flex-col items-end gap-2">
             {fabOpen && (
               <div className="animate-pop flex flex-col items-end gap-2 mb-1">
@@ -1782,115 +1812,129 @@
                   { label: '🏦 புதிய கடன்', tab: 'lending' },
                   { label: '📅 புதிய நிகழ்வு', tab: 'events' },
                 ].map((q) => (
-                  <button
-                    key={q.tab}
-                    onClick={() => { vibrate(10); setActiveTab(q.tab); setFabOpen(false); }}
-                    className="px-3.5 py-2 rounded-full bg-[#3E0A16] text-[#F5DC93] text-xs font-bold shadow-xl border border-[#D4AF37]/70 hover:bg-[#5B1022]"
-                  >
-                    {q.label}
-                  </button>
+                  <button key={q.tab} onClick={() => { vibrate(10); setActiveTab(q.tab); setFabOpen(false); }} className="px-4 py-2 rounded-full bg-[#3E0A16] text-[#F5DC93] text-xs font-bold shadow-xl border border-[#D4AF37]/70">{q.label}</button>
                 ))}
               </div>
             )}
-            <button
-              onClick={() => { vibrate(12); setFabOpen((o) => !o); }}
-              className={`tap-scale p-3.5 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#B87314] text-[#3E0A16] shadow-2xl border-2 border-[#FFFDF9] flex items-center justify-center transition-transform ${fabOpen ? 'rotate-45' : ''}`}
-              title="விரைவுப் பதிவு"
-            >
+            <button onClick={() => { vibrate(12); setFabOpen((o) => !o); }} className={`tap-scale p-3.5 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#B87314] text-[#3E0A16] shadow-2xl border-2 border-[#FFFDF9] flex items-center justify-center transition-transform ${fabOpen ? 'rotate-45' : ''}`}>
               <Icons.Plus className="w-6 h-6" strokeWidth={2.5} />
             </button>
           </div>
 
-          {/* GLOBAL SPOTLIGHT SEARCH MODAL */}
-          {showSpotlight && (
-            <div className="no-print fixed inset-0 bg-[#2A0810]/70 backdrop-blur-sm z-50 flex items-start justify-center p-4 pt-16" onClick={() => setShowSpotlight(false)}>
-              <div className="bg-[#FFFDF9] animate-pop rounded-2xl max-w-lg w-full p-4 shadow-2xl border border-[#D4AF37]/60 space-y-3" onClick={(e) => e.stopPropagation()}>
-                <div className="flex items-center gap-2 border-b border-[#D4AF37]/30 pb-2.5">
-                  <Icons.Search className="w-5 h-5 text-[#B87314]" />
-                  <input type="text" autoFocus value={spotlightQuery} onChange={(e) => setSpotlightQuery(e.target.value)} placeholder="மொய், செலவு, நிகழ்வு, கடன் எதையும் தேடுங்கள்..." className="flex-1 bg-transparent text-sm outline-none" />
-                  <button onClick={() => setShowSpotlight(false)}><Icons.X className="w-5 h-5 text-[#5B1022]" /></button>
-                </div>
-                <div className="max-h-72 overflow-y-auto space-y-1.5">
-                  {spotlightQuery.trim() && spotlightResults.length === 0 && <p className="text-xs text-center text-[#7A5E57] py-4">பொருத்தமான பதிவுகள் இல்லை.</p>}
-                  {spotlightResults.map((r, i) => (
-                    <button key={i} onClick={() => { setActiveTab(r.tab); setShowSpotlight(false); setSpotlightQuery(''); }} className="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#FDF4DC] text-left">
-                      <div>
-                        <div className="text-sm font-bold text-[#3E0A16]">{r.title}</div>
-                        <div className="text-[11px] text-[#7A5E57]">{r.sub}</div>
-                      </div>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#3E0A16] text-[#F5DC93]">{r.type}</span>
-                    </button>
-                  ))}
-                </div>
+          {/* GLOBAL SPOTLIGHT SEARCH SHEET */}
+          <BottomSheet open={showSpotlight} onClose={() => setShowSpotlight(false)} title="விரைவுத் தேடல்" subtitle="மொய், செலவு, நிகழ்வு, கடன் எதையும் தேடுங்கள்">
+            <input type="text" autoFocus value={spotlightQuery} onChange={(e) => setSpotlightQuery(e.target.value)} placeholder="பெயர் அல்லது விவரம் தட்டச்சு செய்க..." className="modern-input" />
+            <div className="max-h-64 overflow-y-auto space-y-2">
+              {spotlightQuery.trim() && spotlightResults.length === 0 && <p className="text-xs text-center text-[#7A5E57] py-4">பொருத்தமான பதிவுகள் இல்லை.</p>}
+              {spotlightResults.map((r, i) => (
+                <button key={i} onClick={() => { setActiveTab(r.tab); setShowSpotlight(false); setSpotlightQuery(''); }} className="tap-scale w-full flex items-center justify-between p-3 rounded-2xl bg-[#FAF6EE] border border-[#D4AF37]/25 text-left">
+                  <div><div className="text-sm font-bold text-[#3E0A16]">{r.title}</div><div className="text-[11px] text-[#7A5E57]">{r.sub}</div></div>
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#3E0A16] text-[#F5DC93]">{r.type}</span>
+                </button>
+              ))}
+            </div>
+          </BottomSheet>
+
+          {/* SETTINGS, GOOGLE DRIVE AUTO-SYNC, OFFLINE BACKUP & PIN LOCK BOTTOM SHEET */}
+          <BottomSheet open={showSettingsSheet} onClose={() => setShowSettingsSheet(false)} title="அமைப்புகள் & பாதுகாப்பு" subtitle="Google Drive ஒத்திசைவு, ஆஃப்லைன் பேக்கப் & PIN Lock">
+            {/* Offline Backup */}
+            <div className="p-4 rounded-2xl bg-[#FAF6EE] border border-[#D4AF37]/35 space-y-2.5">
+              <div className="text-xs font-extrabold text-[#3E0A16]">💾 ஆஃப்லைன் பேக்கப் (Reinstall பாதுகாப்பு)</div>
+              <div className="grid grid-cols-3 gap-2">
+                <button onClick={handleBackup} className="tap-scale py-2.5 rounded-xl bg-[#0F5149] text-white text-[11px] font-bold">பதிவிறக்கு</button>
+                <button onClick={handleShareBackup} className="tap-scale py-2.5 rounded-xl bg-[#3E0A16] text-[#F5DC93] text-[11px] font-bold">📤 பகிர்</button>
+                <label className="tap-scale py-2.5 rounded-xl bg-[#FDF4DC] text-[#3E0A16] border border-[#D4AF37] text-[11px] font-bold text-center cursor-pointer">
+                  மீட்பு
+                  <input type="file" accept="application/json" onChange={handleRestore} className="hidden" />
+                </label>
               </div>
             </div>
-          )}
 
-          {/* SETTINGS, BACKUP & PIN LOCK MODAL */}
-          {showSettingsModal && (
-            <div className="no-print fixed inset-0 bg-[#2A0810]/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowSettingsModal(false)}>
-              <div className="bg-[#FFFDF9] animate-pop rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#D4AF37]/50 space-y-5" onClick={(e) => e.stopPropagation()}>
-                <div className="flex items-center justify-between border-b border-[#D4AF37]/30 pb-3">
-                  <h3 className="font-serif-tamil text-lg font-bold text-[#3E0A16]">அமைப்புகள் &amp; பாதுகாப்பு</h3>
-                  <button onClick={() => setShowSettingsModal(false)}><Icons.X className="w-5 h-5 text-[#5B1022]" /></button>
-                </div>
-
-                <div className="space-y-2.5">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#5B1022]">
-                    <Icons.Lock className="w-4 h-4 text-[#B87314]" /> 4-இலக்க App Lock PIN பாதுகாப்பு
-                  </div>
-                  {savedPin ? (
-                    <div className="flex items-center justify-between p-3 rounded-xl bg-[#0F5149]/10 border border-[#0F5149]/30">
-                      <span className="text-xs font-bold text-[#0F5149]">🔒 PIN Lock இயக்கப்பட்டுள்ளது</span>
-                      <div className="flex gap-2">
-                        <button onClick={() => { setShowSettingsModal(false); setIsLocked(true); }} className="px-2.5 py-1 rounded-lg bg-[#3E0A16] text-[#F5DC93] text-[11px] font-bold">பூட்டு</button>
-                        <button onClick={handleRemovePin} className="px-2.5 py-1 rounded-lg bg-[#9E1B32] text-white text-[11px] font-bold">நீக்கு</button>
-                      </div>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleSavePin} className="flex gap-2">
-                      <input type="password" inputMode="numeric" maxLength={4} placeholder="4 இலக்க PIN (உ-ம்: 1234)" value={pinInput} onChange={(e) => setPinInput(e.target.value.replace(/\D/g, ''))} className="flex-1 px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/40 text-sm" />
-                      <button type="submit" className="px-4 py-2 rounded-xl bg-[#3E0A16] text-[#F5DC93] text-xs font-bold">அமை</button>
-                    </form>
-                  )}
-                </div>
-
-                <div className="space-y-2 pt-2 border-t border-[#D4AF37]/25">
-                  <div className="text-xs font-bold text-[#5B1022]">தரவு காப்பு &amp; மீட்பு (JSON)</div>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <button onClick={handleBackup} className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#0F5149] text-white text-xs font-bold">
-                      <Icons.Download className="w-4 h-4" /> காப்பு (Backup)
-                    </button>
-                    <label className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#FDF4DC] text-[#3E0A16] border border-[#D4AF37] text-xs font-bold cursor-pointer">
-                      <Icons.Upload className="w-4 h-4" /> மீட்பு (Restore)
-                      <input type="file" accept="application/json" onChange={handleRestore} className="hidden" />
-                    </label>
-                  </div>
-                </div>
+            {/* Epicollect-style Google Drive Auto-Sync */}
+            <div className="p-4 rounded-2xl bg-[#FAF6EE] border border-[#D4AF37]/35 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold text-[#3E0A16]">☁️ தானியங்கி Google Drive பேக்கப்</span>
+                {lastSyncTime && <span className="text-[10px] font-bold text-[#0F5149]">கடைசி Sync: {lastSyncTime}</span>}
               </div>
+              <div className="flex gap-2">
+                <input type="url" placeholder="Apps Script Web App URL..." value={driveUrlInput} onChange={(e) => setDriveUrlInput(e.target.value)} className="modern-input flex-1 text-xs py-2" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const clean = driveUrlInput.trim();
+                    localStorage.setItem(DRIVE_URL_KEY, clean);
+                    setDriveUrl(clean);
+                    showToast(clean ? 'Google Drive இணைக்கப்பட்டது!' : 'Drive இணைப்பு நீக்கப்பட்டது.');
+                    if (clean) pushToGoogleDrive(clean, getAllPayload(), false);
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#3E0A16] text-[#F5DC93] text-xs font-bold shrink-0"
+                >
+                  இணை
+                </button>
+              </div>
+              {driveUrl && (
+                <div className="grid grid-cols-2 gap-2">
+                  <button onClick={() => pushToGoogleDrive()} className="tap-scale py-2 rounded-xl bg-[#0F5149] text-white text-xs font-bold">🔄 இப்போது Sync செய்</button>
+                  <button onClick={pullFromGoogleDrive} className="tap-scale py-2 rounded-xl bg-[#FDF4DC] text-[#3E0A16] border border-[#D4AF37] text-xs font-bold">⬇️ Drive-இலிருந்து மீள்</button>
+                </div>
+              )}
+              <button type="button" onClick={() => setShowDriveGuide(!showDriveGuide)} className="text-[11px] font-bold text-[#B87314] underline">
+                {showDriveGuide ? 'வழிகாட்டியை மறை' : '🔧 2-நிமிட Google Drive இணைப்பு வழிகாட்டி & Script'}
+              </button>
+              {showDriveGuide && (
+                <div className="p-3 rounded-xl bg-[#FFFDF9] border border-[#D4AF37]/40 space-y-2 text-[11px] text-[#5B1022]">
+                  <p>1. <strong>script.google.com</strong> திறந்து <strong>New Project</strong> உருவாக்கவும்.</p>
+                  <p>2. கீழே உள்ள Script-ஐ Copy செய்து Paste செய்து, <strong>Deploy → New deployment → Web app → Anyone</strong> தேர்ந்தெடுத்து கிடைக்கும் URL-ஐ மேலே Paste செய்யவும்.</p>
+                  <button
+                    type="button"
+                    onClick={() => { navigator.clipboard?.writeText(APPS_SCRIPT_CODE); showToast('Google Apps Script Copy செய்யப்பட்டது!'); }}
+                    className="w-full py-2 rounded-xl bg-[#3E0A16] text-[#F5DC93] text-xs font-bold"
+                  >
+                    📋 Google Apps Script-ஐ Copy செய்
+                  </button>
+                </div>
+              )}
             </div>
-          )}
+
+            {/* 4-Digit PIN Lock */}
+            <div className="p-4 rounded-2xl bg-[#FAF6EE] border border-[#D4AF37]/35 space-y-2.5">
+              <div className="text-xs font-extrabold text-[#3E0A16]">🔒 4-இலக்க App Lock PIN</div>
+              {savedPin ? (
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#0F5149]">PIN Lock இயக்கப்பட்டுள்ளது</span>
+                  <div className="flex gap-2">
+                    <button onClick={() => { setShowSettingsSheet(false); setIsLocked(true); }} className="px-3 py-1.5 rounded-xl bg-[#3E0A16] text-[#F5DC93] text-xs font-bold">பூட்டு</button>
+                    <button onClick={() => { localStorage.removeItem(PIN_KEY); setSavedPin(''); showToast('PIN நீக்கப்பட்டது.'); }} className="px-3 py-1.5 rounded-xl bg-[#9E1B32] text-white text-xs font-bold">நீக்கு</button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSavePin} className="flex gap-2">
+                  <input type="password" inputMode="numeric" maxLength={4} placeholder="4 இலக்க PIN (உ-ம்: 1234)" value={pinInput} onChange={(e) => setPinInput(e.target.value.replace(/\D/g, ''))} className="modern-input flex-1 py-2" />
+                  <button type="submit" className="px-4 py-2 rounded-xl bg-[#3E0A16] text-[#F5DC93] text-xs font-bold">அமை</button>
+                </form>
+              )}
+            </div>
+          </BottomSheet>
 
           {/* TOAST */}
           {toast && (
-            <div className={`no-print animate-pop fixed top-5 right-5 z-50 px-4 py-3 rounded-xl shadow-xl text-xs font-bold border ${toast.type === 'error' ? 'bg-[#9E1B32] text-white border-rose-300' : 'bg-[#3E0A16] text-[#F5DC93] border-[#D4AF37]'}`}>
+            <div className={`no-print animate-pop fixed top-5 right-5 z-[70] px-4 py-3 rounded-2xl shadow-xl text-xs font-bold border ${toast.type === 'error' ? 'bg-[#9E1B32] text-white border-rose-300' : 'bg-[#3E0A16] text-[#F5DC93] border-[#D4AF37]'}`}>
               {toast.msg}
             </div>
           )}
 
-          {/* CONFIRM DIALOG */}
-          {confirmDialog && (
-            <div className="no-print fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-              <div className="bg-[#FFFDF9] animate-pop rounded-2xl max-w-sm w-full p-5 border border-[#D4AF37]/50 shadow-2xl space-y-4">
-                <h3 className="font-serif-tamil text-base font-bold text-[#3E0A16]">{confirmDialog.title}</h3>
-                <p className="text-xs text-[#6B504A]">{confirmDialog.message}</p>
-                <div className="flex justify-end gap-2">
-                  <button onClick={() => setConfirmDialog(null)} className="px-4 py-1.5 rounded-lg text-xs font-semibold text-[#5B1022]">ரத்து</button>
-                  <button onClick={confirmDialog.onConfirm} className="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#9E1B32] text-white">நீக்கு</button>
+          {/* CONFIRM BOTTOM SHEET */}
+          <BottomSheet open={Boolean(confirmDialog)} onClose={() => setConfirmDialog(null)} title={confirmDialog?.title || 'உறுதிப்படுத்தல்'} zIndex="z-[70]">
+            {confirmDialog && (
+              <div className="space-y-4">
+                <p className="text-sm text-[#5B1022]">{confirmDialog.message}</p>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button onClick={() => setConfirmDialog(null)} className="tap-scale py-3 rounded-2xl bg-[#FAF6EE] text-[#5B1022] text-sm font-bold border border-[#D4AF37]/35">ரத்து</button>
+                  <button onClick={confirmDialog.onConfirm} className="tap-scale py-3 rounded-2xl bg-[#9E1B32] text-white text-sm font-bold shadow">நீக்கு</button>
                 </div>
               </div>
-            </div>
-          )}
+            )}
+          </BottomSheet>
         </div>
       );
     }
